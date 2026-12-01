@@ -91,8 +91,9 @@
   function fail(sec, code) {
     var c = card(sec); if (!c) return;
     if (code === 'not_configured') {
-      if (!preview) { c.hidden = true; if (!root.querySelector('.ml-card:not([hidden])')) { root.hidden = true; hiddenAll = true; } return; }
-      c.querySelector('.ml-body').replaceChildren(el('div', 'ml-msg', 'Preview: the data feed is not connected yet (INDIANAPI_KEY is not set on the Worker).'));
+      c.querySelector('.ml-body').replaceChildren(el('div', 'ml-msg', 'Market data feed is not connected yet. The site administrator must add the INDIANAPI_KEY secret in Cloudflare Worker settings to enable this section.'));
+      var stamp = c.querySelector('.ml-stamp');
+      if (stamp) { stamp.textContent = 'Feed not configured'; stamp.className = 'ml-stamp stale'; stamp.title = 'Market data is unavailable until the provider API key is configured securely on the Worker.'; }
       return;
     }
     if (!state[sec]) c.querySelector('.ml-body').replaceChildren(el('div', 'ml-msg', 'Live data is temporarily unavailable. Please check back shortly.'));
