@@ -69,17 +69,20 @@ jobs:
           jq -e '(.items | type == "array") and (.marketOpen | type == "boolean") and (.marketLabel | type == "string") and (.source | type == "string")' /tmp/ticker.json >/dev/null
           jq '{marketLabel, calendarVerified, dataFresh, dataStatus, source, itemCount:(.items|length)}' /tmp/ticker.json
 
-          echo "Checking IndianAPI Market Insights endpoint..."
-          market_code=$(curl --silent --show-error --retry 3 --retry-delay 5 --retry-all-errors --max-time 25 \
-            -o /tmp/market.json -w "%{http_code}" "$BASE_URL/api/market?section=trending")
-          if [[ "$market_code" != "200" ]]; then
-            if jq -e '.error == "not_configured"' /tmp/market.json >/dev/null 2>&1; then
-              echo "::warning::Ticker API is healthy, but Market Insights is not configured. Add INDIANAPI_KEY as a Cloudflare Worker secret to enable /api/market."
-              exit 0
+          echo "Checking IndianAPI Market Insights endpoints..."
+          for section in trending active highlow funds; do
+            echo "Checking section: $section"
+            market_code=$(curl --silent --show-error --retry 3 --retry-delay 5 --retry-all-errors --max-time 25 \
+              -o "/tmp/market-$section.json" -w "%{http_code}" "$BASE_URL/api/market?section=$section")
+            if [[ "$market_code" != "200" ]]; then
+              if [[ "$section" == "trending" ]] && jq -e '.error == "not_configured"' "/tmp/market-$section.json" >/dev/null 2>&1; then
+                echo "::warning::Ticker API is healthy, but Market Insights is not configured. Add INDIANAPI_KEY as a Cloudflare Worker secret to enable all four dashboard sections."
+                exit 0
+              fi
+              echo "::error::Market Insights section '$section' returned HTTP $market_code. Check INDIANAPI_KEY, IndianAPI plan access, endpoint availability, and API credits."
+              cat "/tmp/market-$section.json"
+              exit 1
             fi
-            echo "::error::Market Insights endpoint returned HTTP $market_code. Check INDIANAPI_KEY, the IndianAPI plan, endpoint access, and API credits."
-            cat /tmp/market.json
-            exit 1
-          fi
-          jq -e '(.section == "trending") and (.data | type == "object")' /tmp/market.json >/dev/null
-          echo "Production ticker and configured Market Insights smoke tests passed."
+            jq -e --arg section "$section" '(.section == $section) and (.data | type == "object")' "/tmp/market-$section.json" >/dev/null
+          done
+          echo "Production ticker and all four configured Market Insights sections passed smoke tests."
