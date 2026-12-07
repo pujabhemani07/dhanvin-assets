@@ -425,8 +425,8 @@ export default {async fetch(request,env,ctx){
  const response=await env.ASSETS.fetch(request);
  const contentType=response.headers.get('content-type')||'';
  const isHomepage=url.pathname==='/'||url.pathname==='/index.html';
- const isContact=url.pathname==='/contact.html';
- const isContactStylesheet=url.pathname==='/css/site-pages.css';
+ const isContact=url.pathname==='/contact.html'||url.pathname==='/contact';
+ const isContactStylesheet=url.pathname==='/css/site-pages.css'||url.pathname==='/css/contact-reference.css';
  // Static CSS bypasses HTMLRewriter, so set cache headers before returning it.
  if(!contentType.includes('text/html')){
   if(isContactStylesheet){
@@ -439,7 +439,7 @@ export default {async fetch(request,env,ctx){
   return response;
  }
  const transformed=new HTMLRewriter()
-  .on('head',{element(element){element.append(`<script id="da-theme-early">(function(){try{if(localStorage.getItem('da-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})()</script><style id="dhanvin-reference-video">${BRAND_CSS}</style>`,{html:true});if(url.pathname.startsWith("/services/")&&!url.pathname.endsWith("/mutual-funds.html"))element.append(`<link rel="stylesheet" href="/css/service-theme.css">`,{html:true});element.append(`<link rel="stylesheet" href="/css/video-reference.css">`,{html:true});element.append(`<link rel="stylesheet" href="/css/premium.css?v=${PREMIUM_V}"><link rel="stylesheet" href="/css/dark-mode.css?v=${PREMIUM_V}"><link rel="stylesheet" href="/css/mobile-nav.css?v=${PREMIUM_V}"><link rel="stylesheet" href="/css/mobile-polish.css?v=${PREMIUM_V}">${url.pathname==='/contact.html'?'<link rel="stylesheet" href="/css/contact-reference.css?v=20261207-02">':''}`,{html:true})}})
+  .on('head',{element(element){element.append(`<script id="da-theme-early">(function(){try{if(localStorage.getItem('da-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})()</script><style id="dhanvin-reference-video">${BRAND_CSS}</style>`,{html:true});if(url.pathname.startsWith("/services/")&&!url.pathname.endsWith("/mutual-funds.html"))element.append(`<link rel="stylesheet" href="/css/service-theme.css">`,{html:true});element.append(`<link rel="stylesheet" href="/css/video-reference.css">`,{html:true});element.append(`<link rel="stylesheet" href="/css/premium.css?v=${PREMIUM_V}"><link rel="stylesheet" href="/css/dark-mode.css?v=${PREMIUM_V}"><link rel="stylesheet" href="/css/mobile-nav.css?v=${PREMIUM_V}"><link rel="stylesheet" href="/css/mobile-polish.css?v=${PREMIUM_V}">${isContact?'<link rel="stylesheet" href="/css/contact-reference.css?v=20261207-03">':''}`,{html:true})}})
   .on('footer.footer',{element(element){element.setInnerContent(FOOTER_HTML,{html:true})}})
   .on('body',{element(element){
    if(url.pathname.startsWith("/services/")&&!url.pathname.endsWith("/mutual-funds.html"))element.setAttribute("class",(element.getAttribute("class")||"")+" service-page-theme");
