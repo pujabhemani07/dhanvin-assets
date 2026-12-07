@@ -1,57 +1,126 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | Dhanvin Assets</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><link rel="stylesheet" href="css/video-reference.css"><link rel="stylesheet" href="css/site-pages.css?v=20261207-contact-final-bdc6a171"><link rel="stylesheet" href="/css/brand.css?v=20261109-logo-fix">
-<style id="contact-page-final-inline">
-/* Inline final overrides: ensure the Contact redesign is not dependent on stylesheet ordering. */
-body main.contact-page .contact-hero{padding:40px 0 34px!important;min-height:0!important;background:linear-gradient(115deg,#f3effb,#f7f8fc 58%,#eaf2fb)!important;color:#211638!important}
-body main.contact-page .contact-hero:before,body main.contact-page .contact-hero:after{display:none!important;content:none!important}
-body main.contact-page .contact-hero .crumb{color:#77718a!important;margin:0 0 12px!important}
-body main.contact-page .contact-hero .kicker{color:#65449a!important;margin:0 0 8px!important}
-body main.contact-page .contact-hero h1{color:#211638!important;font-size:clamp(32px,4.2vw,52px)!important;line-height:1.08!important;margin:0!important;max-width:760px!important}
-body main.contact-page .contact-hero h1 span{color:#6847a0!important}
-body main.contact-page .contact-hero p{color:#625d70!important;margin:12px 0 0!important;max-width:650px!important;font-size:15px!important;line-height:1.65!important}
-body main.contact-page .contact-hero-points{margin-top:15px!important}
-body main.contact-page .contact-hero-points span{color:#514b61!important}
-body main.contact-page .contact-section{padding:38px 0 50px!important;background:#fff!important}
-body main.contact-page .contact-section-heading{margin-bottom:20px!important}
-body main.contact-page .contact-grid-new{display:grid!important;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr)!important;gap:20px!important;align-items:stretch!important}
-body main.contact-page .contactbox{padding:25px!important;border-radius:18px!important;box-shadow:0 10px 30px rgba(33,22,56,.07)!important}
-body main.contact-page .contact-details-card{background:linear-gradient(150deg,#211638,#34245c)!important;color:#fff!important;border:0!important}
-body main.contact-page .contact-details-card:after{display:none!important}
-body main.contact-page .contact-details-card h3{color:#fff!important}
-body main.contact-page .contact-form-card{background:#fff!important}
-body main.contact-page .contact-form-grid{gap:13px 15px!important}
-body main.contact-page .contact-form-heading p{margin-bottom:15px!important}
-body main.contact-page .formfield input,body main.contact-page .formfield select{min-height:44px!important}
-body main.contact-page .formfield textarea{min-height:105px!important}
-body main.contact-page .contact-bottom-cta{padding:24px 0!important}
-@media(max-width:760px){
- body main.contact-page .contact-hero{padding:32px 0 28px!important}
- body main.contact-page .contact-hero h1{font-size:clamp(30px,8vw,42px)!important}
- body main.contact-page .contact-section{padding:30px 0 38px!important}
- body main.contact-page .contact-grid-new{grid-template-columns:1fr!important}
- body main.contact-page .contactbox{padding:21px!important}
- body main.contact-page .contact-form-grid{grid-template-columns:1fr!important}
-}
-html[data-theme="dark"] body main.contact-page .contact-hero{background:linear-gradient(115deg,#211638,#171b31)!important}
-html[data-theme="dark"] body main.contact-page .contact-hero h1,html[data-theme="dark"] body main.contact-page .contact-hero .contact-hero-points span{color:#f5f1ff!important}
-html[data-theme="dark"] body main.contact-page .contact-hero p{color:#c6bfd5!important}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | Dhanvin Assets</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><link rel="stylesheet" href="css/video-reference.css"><link rel="stylesheet" href="css/site-pages.css?v=20261207-contact-professional-01"><link rel="stylesheet" href="/css/brand.css?v=20261109-logo-fix">
+<style id="contact-page-professional">
+.contact-page{--cp-ink:#211936;--cp-muted:#706b7d;--cp-purple:#56358b;--cp-line:#e9e5ef;--cp-soft:#f7f5fb;color:var(--cp-ink);background:#fff}
+.contact-page .contact-hero{padding:64px 0 58px!important;background:linear-gradient(120deg,#f5f1fb 0%,#f8f8fc 58%,#edf3f8 100%)!important;min-height:0!important}
+.contact-page .contact-hero:before,.contact-page .contact-hero:after{display:none!important}
+.contact-page .contact-hero .crumb{font-size:10px;letter-spacing:.14em;color:#81798f;margin:0 0 22px}
+.contact-page .contact-hero .kicker,.contact-page .contact-section .kicker{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--cp-purple);margin:0 0 12px}
+.contact-page .contact-hero h1{max-width:760px;font:800 clamp(36px,5vw,58px)/1.08 Poppins,sans-serif;letter-spacing:-.055em;color:var(--cp-ink);margin:0}
+.contact-page .contact-hero h1 span{color:var(--cp-purple)}
+.contact-page .contact-hero p{max-width:650px;font-size:15px;line-height:1.8;color:#686376;margin:18px 0 0}
+.contact-page .contact-hero-points{display:flex;flex-wrap:wrap;gap:10px 24px;margin:24px 0 0}
+.contact-page .contact-hero-points span{display:inline-flex;align-items:center;gap:8px;color:#514a60;font-size:12px;font-weight:600}
+.contact-page .contact-hero-points i{color:#6c4ca0}
+.contact-page .contact-section{padding:64px 0 76px!important;background:#fff!important}
+.contact-page .contact-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin:0 0 28px}
+.contact-page .contact-section-heading h2{font:800 clamp(27px,3.4vw,38px)/1.15 Poppins,sans-serif;letter-spacing:-.04em;color:var(--cp-ink);margin:0 0 9px}
+.contact-page .contact-section-heading p{font-size:13px;line-height:1.7;color:var(--cp-muted);margin:0}
+.contact-page .contact-response-note{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--cp-line);border-radius:13px;background:#fff;min-width:235px;color:#777184;font-size:11px;line-height:1.55}
+.contact-page .contact-response-note>i{font-size:19px;color:var(--cp-purple)}
+.contact-page .contact-response-note b{color:var(--cp-ink);font-size:12px}
+.contact-page .contact-grid-new{display:grid!important;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr)!important;gap:22px!important;align-items:stretch!important}
+.contact-page .contactbox{min-width:0;padding:30px!important;border-radius:20px!important;border:1px solid var(--cp-line)!important;box-shadow:0 14px 42px rgba(36,24,61,.07)!important}
+.contact-page .contact-details-card{position:relative;overflow:hidden;background:linear-gradient(155deg,#24183e 0%,#35245b 100%)!important;color:#fff!important;border:0!important}
+.contact-page .contact-details-card:before{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff16;border-radius:50%;right:-115px;top:-105px;pointer-events:none}
+.contact-page .contact-details-card:after{display:none!important}
+.contact-page .contact-card-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#eee8f9;color:#57388a;font-size:18px;margin-bottom:19px}
+.contact-page .contact-details-card .contact-card-icon{background:#ffffff18;color:#fff}
+.contact-page .contact-details-card h3,.contact-page .contact-form-card h3{font:700 21px/1.3 Poppins,sans-serif;margin:0 0 9px;color:inherit}
+.contact-page .contact-intro{font-size:12px;line-height:1.75;color:#ded6ec;margin:0 0 24px}
+.contact-page .contactitem{display:flex;align-items:flex-start;gap:13px;padding:16px 0;border-top:1px solid #ffffff22}
+.contact-page .contact-method-icon{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#ffffff16;color:#e7dcff;font-size:13px}
+.contact-page .contactitem>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.contact-page .contactitem b{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#c9bddc}
+.contact-page .contactitem a{width:fit-content;max-width:100%;font-size:13px;font-weight:600;line-height:1.5;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.contact-page .contactitem a:hover{text-decoration:underline;text-underline-offset:3px}
+.contact-page .contact-whatsapp-btn{display:flex!important;justify-content:center;align-items:center;gap:9px;width:100%;min-height:48px;margin:18px 0 0;padding:12px 16px!important;border-radius:11px!important;background:#fff!important;color:#35245b!important;font-size:12px;font-weight:800;text-decoration:none}
+.contact-page .contact-assurance{display:flex;align-items:flex-start;gap:9px;margin:20px 0 0;padding-top:17px;border-top:1px solid #ffffff22;color:#d3cbe0;font-size:10px;line-height:1.65}
+.contact-page .contact-assurance i{margin-top:2px;color:#d9c9fa}
+.contact-page .contact-form-card{background:#fff!important;color:var(--cp-ink)!important}
+.contact-page .contact-form-card .contact-card-icon{margin-bottom:16px}
+.contact-page .contact-form-heading p{font-size:12px;line-height:1.7;color:var(--cp-muted);margin:0 0 22px}
+.contact-page .contact-form-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:17px 15px!important}
+.contact-page .formfield{min-width:0}
+.contact-page .formfield.full{grid-column:1/-1}
+.contact-page .formfield label{display:block;font-size:11px;font-weight:700;color:#40384e;margin:0 0 7px}
+.contact-page .formfield label span:not(.optional){color:#b64d61}
+.contact-page .formfield label .optional{font-size:10px;font-weight:500;color:#918b9c}
+.contact-page .formfield input,.contact-page .formfield select,.contact-page .formfield textarea{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:11px 13px;border:1px solid #ded9e7;border-radius:10px;background:#fff;color:#292238;font:400 12px Inter,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.contact-page .formfield textarea{min-height:112px;resize:vertical;line-height:1.6}
+.contact-page .formfield input:focus,.contact-page .formfield select:focus,.contact-page .formfield textarea:focus{border-color:#7255a5;box-shadow:0 0 0 3px #7255a51a}
+.contact-page .formfield input::placeholder,.contact-page .formfield textarea::placeholder{color:#a29cab}
+.contact-page .field-hint{display:block;margin:7px 0 0;color:#898394;font-size:10px;line-height:1.5}
+.contact-page .contact-submit-wrap{padding-top:2px}
+.contact-page .contact-submit{display:inline-flex!important;justify-content:center;align-items:center;gap:10px;min-height:48px;padding:12px 20px!important;border:0!important;border-radius:11px!important;background:#4f3281!important;color:#fff!important;font-size:12px;font-weight:800;cursor:pointer}
+.contact-page .contact-submit:hover{background:#39215f!important}
+.contact-page .contact-form-disclaimer{font-size:10px;line-height:1.6;color:#8a8494;margin:11px 0 0}
+.contact-page #contact-form-status{font-size:11px;color:#4f3281;margin:8px 0 0}
+.contact-page .contact-bottom-cta{padding:34px 0!important;background:#f6f3fa!important}
+.contact-page .contact-bottom-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.contact-page .contact-bottom-cta span{font-size:9px;letter-spacing:.14em;font-weight:800;color:#705792}
+.contact-page .contact-bottom-cta h2{font:700 clamp(20px,2.6vw,28px)/1.25 Poppins,sans-serif;color:#24183e;margin:7px 0 0}
+.contact-page .contact-bottom-cta .btn{white-space:nowrap}
+html[data-theme="dark"] .contact-page{background:#100b1d;color:#f2eff9}
+html[data-theme="dark"] .contact-page .contact-hero{background:linear-gradient(120deg,#1c1430,#171c30)!important}
+html[data-theme="dark"] .contact-page .contact-hero h1,html[data-theme="dark"] .contact-page .contact-section-heading h2,html[data-theme="dark"] .contact-page .contact-bottom-cta h2{color:#f2eff9}
+html[data-theme="dark"] .contact-page .contact-hero p,html[data-theme="dark"] .contact-page .contact-section-heading p{color:#c4bbd3}
+html[data-theme="dark"] .contact-page .contact-hero-points span{color:#e0d8ec}
+html[data-theme="dark"] .contact-page .contact-section{background:#100b1d!important}
+html[data-theme="dark"] .contact-page .contact-response-note,html[data-theme="dark"] .contact-page .contact-form-card{background:#211832!important;border-color:#3c3051!important;color:#f2eff9!important}
+html[data-theme="dark"] .contact-page .contact-response-note b,html[data-theme="dark"] .contact-page .formfield label{color:#f0eafa}
+html[data-theme="dark"] .contact-page .contact-form-heading p,html[data-theme="dark"] .contact-page .contact-form-disclaimer{color:#c4bbd3}
+html[data-theme="dark"] .contact-page .formfield input,html[data-theme="dark"] .contact-page .formfield select,html[data-theme="dark"] .contact-page .formfield textarea{background:#171027!important;color:#f2eff9!important;border-color:#514165!important}
+html[data-theme="dark"] .contact-page .contact-bottom-cta{background:#1a1328!important}
+html[data-theme="dark"] .contact-page .contact-bottom-cta span{color:#c6b5e4}
+@media(max-width:820px){.contact-page .contact-grid-new{grid-template-columns:1fr!important}.contact-page .contact-section-heading{align-items:flex-start;flex-direction:column}.contact-page .contact-response-note{min-width:0}}
+@media(max-width:600px){.contact-page .contact-hero{padding:46px 0 40px!important}.contact-page .contact-section{padding:48px 0 54px!important}.contact-page .contactbox{padding:22px!important}.contact-page .contact-form-grid{grid-template-columns:1fr!important}.contact-page .formfield.full{grid-column:auto}.contact-page .contact-bottom-cta .wrap{align-items:flex-start;flex-direction:column}.contact-page .contact-bottom-cta .btn{width:100%;justify-content:center}.contact-page .contact-hero-points{gap:10px 16px}}
+@media(prefers-reduced-motion:reduce){.contact-page *{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body><div class="ticker"><div class="ticker-track" id="tickerTrack"><div class="tick ticker-msg">Loading market data…</div></div></div><nav class="site-nav"><a class="brand-logo" href="/" aria-label="Dhanvin Assets Pvt Ltd - Home"><img class="logo-light" src="/assets/logo.png" alt="Dhanvin Assets Pvt Ltd" width="524" height="156" decoding="async"><img class="logo-dark" src="/assets/logo-white.png" alt="" aria-hidden="true" width="524" height="156" decoding="async"></a><div class="navlinks"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="referral-associate.html">Referral Associate</a><a href="calculators.html">Calculators</a><a href="market-insights.html">Market Insights</a><a href="blog.html">Resources</a><a class="active" href="contact.html">Contact</a></div><div class="nav-actions"><button class="theme"><i class="fa-solid fa-moon"></i></button><a class="consult" href="#booking">Book Consultation</a></div><button class="hamb" onclick="document.getElementById('drawer').classList.add('open')"><i class="fa-solid fa-bars"></i></button></nav><div class="drawer" id="drawer"><button class="close" onclick="this.parentElement.classList.remove('open')">×</button><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="referral-associate.html">Referral Associate</a><a href="calculators.html">Calculators</a><a href="market-insights.html">Market Insights</a><a href="blog.html">Resources</a><a href="contact.html">Contact</a></div><main class="contact-page">
-<section class="pagehero contact-hero"><div class="wrap"><div class="crumb">HOME / CONTACT</div><div class="kicker">LET'S PLAN YOUR NEXT STEP</div><h1>Good decisions start with a <span>conversation.</span></h1><p>Share what you are working towards. Our team can help you explore the right financial-planning conversation for your needs.</p><div class="contact-hero-points"><span><i class="fa-solid fa-shield-halved"></i> Thoughtful guidance</span><span><i class="fa-solid fa-comments"></i> Personal conversation</span><span><i class="fa-solid fa-chart-line"></i> Long-term perspective</span></div></div></section>
-<section class="section contact-section" id="booking"><div class="wrap"><div class="contact-section-heading"><div><div class="kicker">GET IN TOUCH</div><h2>How can we help you?</h2><p>Choose the way that works best for you, or send us a consultation enquiry.</p></div><div class="contact-response-note"><i class="fa-solid fa-shield-heart"></i><span><b>Personalised assistance</b><br>Tell us what you need help planning.</span></div></div>
-<div class="contactgrid contact-grid-new">
-<div class="contactbox contact-details-card"><div class="contact-card-icon"><i class="fa-solid fa-headset"></i></div><h3>Talk to our team</h3><p class="contact-intro">Prefer a direct conversation? Reach us by phone, email or WhatsApp.</p>
-<div class="contactitem"><span class="contact-method-icon"><i class="fa-solid fa-phone"></i></span><div><b>Call us</b><a href="tel:+919320114510">9320114510</a><a href="tel:+919920082826">9920082826</a><a href="tel:+919823626992">9823626992</a></div></div>
-<div class="contactitem"><span class="contact-method-icon"><i class="fa-solid fa-envelope"></i></span><div><b>Email us</b><a href="mailto:info@dhanvinassets.com">info@dhanvinassets.com</a></div></div>
-<div class="contactitem"><span class="contact-method-icon"><i class="fa-brands fa-whatsapp"></i></span><div><b>WhatsApp</b><a href="https://wa.me/919920082826" target="_blank" rel="noopener noreferrer">Message our team <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div>
-<a class="btn primary contact-whatsapp-btn" href="https://wa.me/919920082826" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Start a WhatsApp chat</a>
-<div class="contact-assurance"><i class="fa-solid fa-lock"></i><span>Share only the details needed for us to respond. Please do not send passwords, OTPs or sensitive account information.</span></div></div>
-<div class="contactbox contact-form-card"><div class="contact-card-icon"><i class="fa-regular fa-calendar-check"></i></div><div class="contact-form-heading"><h3>Request a consultation</h3><p>Fill in the details and prepare an enquiry email to our team.</p></div>
-<form class="formgrid contact-form-grid" id="contact-enquiry-form" onsubmit="return prepareEnquiryEmail(event,this)">
-<div class="formfield"><label for="enquiry-name">Full name <span>*</span></label><input id="enquiry-name" name="name" required maxlength="100" autocomplete="name" placeholder="Enter your name"></div>
-<div class="formfield"><label for="enquiry-phone">Phone number <span>*</span></label><input id="enquiry-phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" pattern="[+0-9() -]{7,20}" title="Enter a valid phone number" placeholder="+91 XXXXX XXXXX"></div>
-<div class="formfield"><label for="enquiry-email">Email address <span>*</span></label><input id="enquiry-email" name="email" type="email" required maxlength="150" autocomplete="email" placeholder="you@example.com"></div>
-<div class="formfield"><label for="enquiry-goal">What would you like to discuss?</label><select id="enquiry-goal" name="goal"><option value="Wealth creation">Wealth creation</option><option value="SIP planning">SIP planning</option><option value="Retirement planning">Retirement planning</option><option value="Tax planning">Tax planning</option><option value="Insurance">Insurance</option><option value="Other">Something else</option></select></div>
-<div class="formfield full"><label for="enquiry-message">Your message <span class="optional">(optional)</span></label><textarea id="enquiry-message" name="message" maxlength="1500" rows="5" placeholder="Tell us a little about your goals or the support you need..."></textarea><small class="field-hint">Please avoid sharing financial account numbers, passwords or OTPs.</small></div>
-<div class="formfield full contact-submit-wrap"><button class="btn primary contact-submit" type="submit">Prepare enquiry email <i class="fa-solid fa-arrow-right"></i></button><p class="contact-form-disclaimer">This opens your email application with the details filled in. Your enquiry is not submitted or stored on this website.</p><p id="contact-form-status" role="status" aria-live="polite"></p></div></form></div></div></div></section>
+<section class="pagehero contact-hero">
+ <div class="wrap">
+  <div class="crumb">HOME / CONTACT</div>
+  <div class="kicker">LET'S START A CONVERSATION</div>
+  <h1>Clarity begins with a <span>conversation.</span></h1>
+  <p>Every financial journey starts with a goal. Connect with Dhanvin Assets to discuss your priorities and explore the next steps with our team.</p>
+  <div class="contact-hero-points">
+   <span><i class="fa-solid fa-shield-halved"></i> Thoughtful guidance</span>
+   <span><i class="fa-solid fa-user-check"></i> Personal attention</span>
+   <span><i class="fa-solid fa-chart-line"></i> Long-term perspective</span>
+  </div>
+ </div>
+</section>
+<section class="section contact-section" id="booking">
+ <div class="wrap">
+  <div class="contact-section-heading">
+   <div><div class="kicker">CONNECT WITH DHANVIN ASSETS</div><h2>We're here to help you take the next step.</h2><p>Reach our team directly or send a consultation enquiry using the form.</p></div>
+   <div class="contact-response-note"><i class="fa-solid fa-comments"></i><span><b>A conversation that starts with you</b><br>Tell us what matters to you and what you would like to discuss.</span></div>
+  </div>
+  <div class="contactgrid contact-grid-new">
+   <aside class="contactbox contact-details-card" aria-label="Dhanvin Assets contact details">
+    <div class="contact-card-icon"><i class="fa-solid fa-headset"></i></div>
+    <h3>Speak with our team</h3>
+    <p class="contact-intro">Choose your preferred way to connect. We look forward to hearing from you.</p>
+    <div class="contactitem"><span class="contact-method-icon"><i class="fa-solid fa-phone"></i></span><div><b>Call us</b><a href="tel:+919320114510">9320114510</a><a href="tel:+919920082826">9920082826</a><a href="tel:+919823626992">9823626992</a></div></div>
+    <div class="contactitem"><span class="contact-method-icon"><i class="fa-solid fa-envelope"></i></span><div><b>Email</b><a href="mailto:info@dhanvinassets.com">info@dhanvinassets.com</a></div></div>
+    <div class="contactitem"><span class="contact-method-icon"><i class="fa-brands fa-whatsapp"></i></span><div><b>WhatsApp</b><a href="https://wa.me/919920082826" target="_blank" rel="noopener noreferrer">Message our team <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div>
+    <a class="btn primary contact-whatsapp-btn" href="https://wa.me/919920082826" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Chat with us on WhatsApp</a>
+    <div class="contact-assurance"><i class="fa-solid fa-lock"></i><span>For your privacy, please do not share passwords, OTPs, or sensitive account details through this form or chat.</span></div>
+   </aside>
+   <section class="contactbox contact-form-card" aria-labelledby="contact-form-title">
+    <div class="contact-card-icon"><i class="fa-regular fa-paper-plane"></i></div>
+    <div class="contact-form-heading"><h3 id="contact-form-title">Send a consultation enquiry</h3><p>Complete the details below. Your email application will open with a draft addressed to our team.</p></div>
+    <form class="formgrid contact-form-grid" id="contact-enquiry-form" onsubmit="return prepareEnquiryEmail(event,this)">
+     <div class="formfield"><label for="enquiry-name">Full name <span>*</span></label><input id="enquiry-name" name="name" required maxlength="100" autocomplete="name" placeholder="Your full name"></div>
+     <div class="formfield"><label for="enquiry-phone">Phone number <span>*</span></label><input id="enquiry-phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" pattern="[+0-9() -]{7,20}" title="Enter a valid phone number" placeholder="+91 XXXXX XXXXX"></div>
+     <div class="formfield"><label for="enquiry-email">Email address <span>*</span></label><input id="enquiry-email" name="email" type="email" required maxlength="150" autocomplete="email" placeholder="name@example.com"></div>
+     <div class="formfield"><label for="enquiry-goal">Area of interest</label><select id="enquiry-goal" name="goal"><option value="Wealth creation">Wealth creation</option><option value="SIP planning">SIP planning</option><option value="Retirement planning">Retirement planning</option><option value="Tax planning">Tax planning</option><option value="Insurance">Insurance</option><option value="Other">Other enquiry</option></select></div>
+     <div class="formfield full"><label for="enquiry-message">How can we assist you? <span class="optional">(optional)</span></label><textarea id="enquiry-message" name="message" maxlength="1500" rows="4" placeholder="Share a brief note about what you would like to discuss..."></textarea><small class="field-hint">Please do not include account numbers, passwords, OTPs or other confidential information.</small></div>
+     <div class="formfield full contact-submit-wrap"><button class="btn primary contact-submit" type="submit">Prepare enquiry email <i class="fa-solid fa-arrow-right"></i></button><p class="contact-form-disclaimer">Selecting this button opens your email application. Review the draft and press Send to submit your enquiry. This website does not store form submissions.</p><p id="contact-form-status" role="status" aria-live="polite"></p></div>
+    </form>
+   </section>
+  </div>
+ </div>
+</section>
 <section class="contact-bottom-cta"><div class="wrap"><div><span>BUILDING WEALTH. CREATING CONFIDENCE. GROWING TOGETHER.</span><h2>Let's make your next financial step clearer.</h2></div><a href="mailto:info@dhanvinassets.com" class="btn secondary">Email Dhanvin Assets <i class="fa-solid fa-arrow-right"></i></a></div></section>
 </main><footer class="footer"><div class="wrap footergrid"><div><p>Personalized financial planning for long-term wealth creation.</p></div><div><h4>Company</h4><a href="about.html">About Us</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div><div><h4>Resources</h4><a href="calculators.html">Calculators</a><a href="market-insights.html">Market Insights</a><a href="blog.html">Resources</a></div><div><h4>Support</h4><a href="faq.html">FAQ</a><a href="contact.html#booking">Consultation</a><a href="disclaimer.html">Disclaimer</a></div></div><div class="footer-bottom">© 2026 Dhanvin Assets Pvt Ltd. All rights reserved.</div></footer><a class="wa" href="https://wa.me/919999999999"><i class="fa-brands fa-whatsapp"></i></a><script src="js/ticker.js" defer></script><script id="site-page-theme">
 (function(){
