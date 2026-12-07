@@ -383,8 +383,8 @@ const MI_NORM={
  active(j){const a=Array.isArray(j)?j:miList(j&&(j.data||j.stocks));
   return {stocks:a.slice(0,10).map(x=>({symbol:miSym(x.ticker),name:x.company||'',price:miNum(x.price),pct:miNum(x.percent_change),chg:miNum(x.net_change),vol:miNum(x.volume)})).filter(x=>x.symbol&&x.price!==null)};},
  highlow(j){const n=(j&&j.NSE_52WeekHighLow)||{};
-  const m=(a,k)=>miList(a).slice(0,8).map(x=>({symbol:miSym(x.ticker),name:x.company||'',price:miNum(x.price),level:miNum(x[k])})).filter(x=>x.symbol&&x.price!==null);
-  return {high:m(n.high52Week,'52_week_high'),low:m(n.low52Week,'52_week_low')};},
+  const m=(a,k)=>miList(a).slice(0,8).map(x=>({symbol:miSym(x.ticker||x.tickerId||x.symbol),name:x.company||x.displayName||x.company_name||'',price:miNum(x.price),level:miNum(x[k]??(k==='52_week_high'?(x['52_week_high']??x.yearHigh):x['52_week_low']??x.yearLow))})).filter(x=>x.symbol&&x.price!==null);
+  return {high:m(n.high52Week||j?.high52Week||j?.NSE_52WeekHighLow?.high52Week,'52_week_high'),low:m(n.low52Week||j?.low52Week||j?.NSE_52WeekHighLow?.low52Week,'52_week_low')};},
  funds(j){const cats=[];
   Object.keys(j||{}).forEach(g=>{const v=j[g];
    const add=(name,arr)=>{const funds=miList(arr).map(f=>({name:f.fund_name||'',nav:miNum(f.latest_nav),pct:miNum(f.percentage_change),asset:miNum(f.asset_size),r1y:miNum(f['1_year_return']),r3y:miNum(f['3_year_return']),r5y:miNum(f['5_year_return']),rating:miNum(f.star_rating)})).filter(f=>f.name&&f.nav!==null);
@@ -397,7 +397,7 @@ async function handleMarket(request,env,ctx){
  const sec=new URL(request.url).searchParams.get('section'), def=MI_SECTIONS[sec];
  if(!def) return miJson({error:'bad_section'},400);
  if(!env.INDIANAPI_KEY) return miJson({error:'not_configured'},503);
- const ttl=miMarketHours()?def.ttl:21600;
+ const ttl=miMarketHours()?7200:21600; // Free plan: cap provider calls to roughly 4 refreshes/day/section.
  const ck=new Request('https://cache.local/market/'+sec), sk=new Request('https://cache.local/market-stale/'+sec);
  const hit=await caches.default.match(ck); if(hit) return hit;
  try{
