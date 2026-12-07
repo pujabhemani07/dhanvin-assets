@@ -397,7 +397,7 @@ async function handleMarket(request,env,ctx){
  const sec=new URL(request.url).searchParams.get('section'), def=MI_SECTIONS[sec];
  if(!def) return miJson({error:'bad_section'},400);
  if(!env.INDIANAPI_KEY) return miJson({error:'not_configured'},503);
- const ttl=miMarketHours()?7200:21600; // Free plan: cap provider calls to roughly 4 refreshes/day/section.
+ const ttl=43200; // Free plan: at most 2 refreshes/day/section per edge cache; reduces monthly credit use.
  const ck=new Request('https://cache.local/market/'+sec), sk=new Request('https://cache.local/market-stale/'+sec);
  const hit=await caches.default.match(ck); if(hit) return hit;
  try{
