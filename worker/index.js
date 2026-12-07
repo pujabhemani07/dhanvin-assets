@@ -436,10 +436,12 @@ export default {async fetch(request,env,ctx){
   }})
   .transform(response);
   const headers=new Headers(transformed.headers);
-  if(isHomepage){
+  const isContact=url.pathname==='/contact.html';
+  const isContactStylesheet=url.pathname==='/css/site-pages.css';
+  if(isHomepage||isContact||isContactStylesheet){
     headers.set('Cache-Control','no-store, no-cache, must-revalidate, max-age=0');
     headers.set('Pragma','no-cache');
-    headers.set('X-Dhanvin-Build','2026-10-09-market-insights-v1');
+    headers.set('X-Dhanvin-Build',isContact?'2026-12-07-contact-refresh':'2026-10-09-market-insights-v1');
   }
   return new Response(transformed.body,{status:transformed.status,statusText:transformed.statusText,headers});
 }};
