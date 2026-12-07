@@ -425,23 +425,33 @@ export default {async fetch(request,env,ctx){
  const response=await env.ASSETS.fetch(request);
  const contentType=response.headers.get('content-type')||'';
  const isHomepage=url.pathname==='/'||url.pathname==='/index.html';
- if(!contentType.includes('text/html'))return response;
- return new HTMLRewriter()
+ const isContact=url.pathname==='/contact.html';
+ const isContactStylesheet=url.pathname==='/css/site-pages.css';
+ // Static CSS bypasses HTMLRewriter, so set cache headers before returning it.
+ if(!contentType.includes('text/html')){
+  if(isContactStylesheet){
+   const headers=new Headers(response.headers);
+   headers.set('Cache-Control','no-store, no-cache, must-revalidate, max-age=0');
+   headers.set('Pragma','no-cache');
+   headers.set('X-Dhanvin-Build','2026-12-07-contact-refresh');
+   return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+  }
+  return response;
+ }
+ const transformed=new HTMLRewriter()
   .on('head',{element(element){element.append(`<script id="da-theme-early">(function(){try{if(localStorage.getItem('da-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})()</script><style id="dhanvin-reference-video">${BRAND_CSS}</style>`,{html:true});if(url.pathname.startsWith("/services/")&&!url.pathname.endsWith("/mutual-funds.html"))element.append(`<link rel="stylesheet" href="/css/service-theme.css">`,{html:true});element.append(`<link rel="stylesheet" href="/css/video-reference.css">`,{html:true});element.append(`<link rel="stylesheet" href="/css/premium.css?v=${PREMIUM_V}"><link rel="stylesheet" href="/css/dark-mode.css?v=${PREMIUM_V}"><link rel="stylesheet" href="/css/mobile-nav.css?v=${PREMIUM_V}"><link rel="stylesheet" href="/css/mobile-polish.css?v=${PREMIUM_V}">`,{html:true})}})
-                .on('footer.footer',{element(element){element.setInnerContent(FOOTER_HTML,{html:true})}})
+  .on('footer.footer',{element(element){element.setInnerContent(FOOTER_HTML,{html:true})}})
   .on('body',{element(element){
-    if(url.pathname.startsWith("/services/")&&!url.pathname.endsWith("/mutual-funds.html"))element.setAttribute("class",(element.getAttribute("class")||"")+" service-page-theme");
-    const homepageScript=isHomepage?`<script id="dhanvin-home-update-js">${HOME_UPDATE_JS}</script>`:"";
-    element.append(homepageScript+`<script id="dhanvin-reference-video-js">${BRAND_JS}</script><script id="dhanvin-global-contact-fix">${GLOBAL_CONTACT_FIX_JS}</script><script src="/js/theme.js?v=${PREMIUM_V}" defer></script><script src="/js/mobile-nav.js?v=${PREMIUM_V}" defer></script><script src="/js/premium.js?v=${PREMIUM_V}" defer></script>`,{html:true});
+   if(url.pathname.startsWith("/services/")&&!url.pathname.endsWith("/mutual-funds.html"))element.setAttribute("class",(element.getAttribute("class")||"")+" service-page-theme");
+   const homepageScript=isHomepage?`<script id="dhanvin-home-update-js">${HOME_UPDATE_JS}</script>`:"";
+   element.append(homepageScript+`<script id="dhanvin-reference-video-js">${BRAND_JS}</script><script id="dhanvin-global-contact-fix">${GLOBAL_CONTACT_FIX_JS}</script><script src="/js/theme.js?v=${PREMIUM_V}" defer></script><script src="/js/mobile-nav.js?v=${PREMIUM_V}" defer></script><script src="/js/premium.js?v=${PREMIUM_V}" defer></script>`,{html:true});
   }})
   .transform(response);
-  const headers=new Headers(transformed.headers);
-  const isContact=url.pathname==='/contact.html';
-  const isContactStylesheet=url.pathname==='/css/site-pages.css';
-  if(isHomepage||isContact||isContactStylesheet){
-    headers.set('Cache-Control','no-store, no-cache, must-revalidate, max-age=0');
-    headers.set('Pragma','no-cache');
-    headers.set('X-Dhanvin-Build',isContact?'2026-12-07-contact-refresh':'2026-10-09-market-insights-v1');
-  }
-  return new Response(transformed.body,{status:transformed.status,statusText:transformed.statusText,headers});
+ const headers=new Headers(transformed.headers);
+ if(isHomepage||isContact){
+  headers.set('Cache-Control','no-store, no-cache, must-revalidate, max-age=0');
+  headers.set('Pragma','no-cache');
+  headers.set('X-Dhanvin-Build',isContact?'2026-12-07-contact-refresh':'2026-10-09-market-insights-v1');
+ }
+ return new Response(transformed.body,{status:transformed.status,statusText:transformed.statusText,headers});
 }};
