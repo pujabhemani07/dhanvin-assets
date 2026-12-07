@@ -188,3 +188,11 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(36,72,216,.18)
 .pf-state-focus-zone .pf-cursor-ring::before{padding:1.5px;animation-duration:3.8s}
 .pf-state-focus-zone .pf-cursor-ring span{opacity:0}
 .pf-state-focus-zone .pf-cursor-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#2448D8;box-shadow:0 0 0 1px rgba(255,255,255,.92),0 0 10px 2px rgba(72,211,198,.65)}
+
+/* Keep the homepage market-status label in the ticker's flex flow.
+   The previous absolute positioning covered the moving quote strip at the right edge. */
+.ticker-wrap>.ticker-status{position:static;inset:auto;z-index:1;flex:0 0 auto;max-width:min(34vw,220px);margin:0 10px 0 8px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.12);background-image:none;color:#fff;font:700 10px/1.2 Poppins,Inter,Arial,sans-serif;letter-spacing:.04em;white-space:normal;text-align:center}
+.ticker-wrap>.ticker-status.is-open{color:#8cf0b0;background:rgba(40,190,105,.16)}
+.ticker-wrap>.ticker-status.is-closed{color:#ffe29a;background:rgba(255,210,100,.13)}
+.ticker-wrap>.ticker-status.is-delayed{color:#ffd18a;background:rgba(255,170,55,.16)}
+@media(max-width:600px){.ticker-wrap>.ticker-status{max-width:112px;margin-left:6px;margin-right:4px;padding:4px 6px;font-size:8px;letter-spacing:0}}
