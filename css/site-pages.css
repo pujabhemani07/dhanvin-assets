@@ -524,3 +524,63 @@ main.contact-page .contact-bottom-cta h2{font-size:1.55rem!important}
  main.contact-page .contact-details-card,main.contact-page .contact-form-card{padding:22px!important}
  main.contact-page .contact-bottom-cta .wrap{gap:18px!important;align-items:flex-start!important;flex-direction:column!important}
 }
+
+
+/* CONTACT PAGE — final compact, conventional financial-services layout */
+main.contact-page .contact-hero{
+  padding:42px 0 38px!important;
+  min-height:0!important;
+  background:linear-gradient(115deg,#f3effb 0%,#f7f8fc 58%,#eaf2fb 100%)!important;
+  color:#211638!important;
+}
+main.contact-page .contact-hero:before,
+main.contact-page .contact-hero:after{display:none!important;content:none!important}
+main.contact-page .contact-hero .wrap{max-width:1180px!important}
+main.contact-page .contact-hero .crumb{color:#77718a!important;margin:0 0 14px!important;font-size:11px!important}
+main.contact-page .contact-hero .kicker{color:#65449a!important;margin:0 0 8px!important;font-size:11px!important}
+main.contact-page .contact-hero h1{max-width:760px!important;margin:0!important;color:#211638!important;font-size:clamp(32px,4.2vw,52px)!important;line-height:1.08!important;letter-spacing:-.045em!important}
+main.contact-page .contact-hero h1 span{color:#6847a0!important}
+main.contact-page .contact-hero p{max-width:650px!important;margin:12px 0 0!important;color:#625d70!important;font-size:15px!important;line-height:1.65!important}
+main.contact-page .contact-hero-points{margin-top:16px!important;gap:10px 20px!important}
+main.contact-page .contact-hero-points span{color:#514b61!important;font-size:12px!important}
+main.contact-page .contact-hero-points i{color:#6847a0!important}
+main.contact-page .contact-section{padding:42px 0 54px!important;background:#fff!important}
+main.contact-page .contact-section-heading{align-items:flex-end!important;margin-bottom:22px!important}
+main.contact-page .contact-section-heading h2{margin:5px 0 6px!important;font-size:30px!important}
+main.contact-page .contact-section-heading p{font-size:13px!important}
+main.contact-page .contact-response-note{padding:10px 14px!important}
+main.contact-page .contact-grid-new{grid-template-columns:minmax(290px,.78fr) minmax(0,1.22fr)!important;align-items:stretch!important;gap:20px!important}
+main.contact-page .contactbox{border-radius:18px!important;padding:26px!important;box-shadow:0 10px 30px rgba(33,22,56,.07)!important}
+main.contact-page .contact-details-card{background:linear-gradient(150deg,#211638 0%,#34245c 100%)!important;color:#fff!important;border:0!important}
+main.contact-page .contact-details-card:after{display:none!important}
+main.contact-page .contact-card-icon{margin-bottom:14px!important}
+main.contact-page .contactbox h3{font-size:21px!important}
+main.contact-page .contact-intro{margin-bottom:16px!important}
+main.contact-page .contactitem{padding:13px 0!important}
+main.contact-page .contact-whatsapp-btn{margin-top:15px!important}
+main.contact-page .contact-form-card{background:#fff!important}
+main.contact-page .contact-form-grid{gap:13px 15px!important}
+main.contact-page .formfield input,
+main.contact-page .formfield select{min-height:44px!important}
+main.contact-page .formfield textarea{min-height:105px!important}
+main.contact-page .contact-form-heading p{margin-bottom:16px!important}
+main.contact-page .contact-bottom-cta{padding:25px 0!important}
+main.contact-page .contact-bottom-cta h2{font-size:22px!important}
+@media(max-width:900px){
+ main.contact-page .contact-grid-new{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important}
+}
+@media(max-width:760px){
+ main.contact-page .contact-hero{padding:34px 0 30px!important}
+ main.contact-page .contact-hero h1{font-size:clamp(30px,8vw,42px)!important}
+ main.contact-page .contact-section{padding:32px 0 40px!important}
+ main.contact-page .contact-section-heading{margin-bottom:17px!important}
+ main.contact-page .contact-section-heading h2{font-size:25px!important}
+ main.contact-page .contact-grid-new{grid-template-columns:minmax(0,1fr)!important;gap:15px!important}
+ main.contact-page .contactbox{padding:21px!important}
+ main.contact-page .contact-form-grid{grid-template-columns:minmax(0,1fr)!important}
+ main.contact-page .contact-bottom-cta .wrap{flex-direction:column!important;align-items:flex-start!important}
+}
+html[data-theme="dark"] main.contact-page .contact-hero{background:linear-gradient(115deg,#211638,#171b31)!important}
+html[data-theme="dark"] main.contact-page .contact-hero h1,
+html[data-theme="dark"] main.contact-page .contact-hero .contact-hero-points span{color:#f5f1ff!important}
+html[data-theme="dark"] main.contact-page .contact-hero p{color:#c6bfd5!important}
