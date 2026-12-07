@@ -368,3 +368,22 @@ html[data-theme="dark"] .contact-page .contact-form-heading p{color:#bbb4ce}
 html[data-theme="dark"] .contact-page .formfield input,html[data-theme="dark"] .contact-page .formfield select,html[data-theme="dark"] .contact-page .formfield textarea{background:#171123;border-color:#493b61;color:#f5f1ff}
 html[data-theme="dark"] .contact-page .formfield input::placeholder,html[data-theme="dark"] .contact-page .formfield textarea::placeholder{color:#938aa8}
 html[data-theme="dark"] .contact-page .contact-form-disclaimer,html[data-theme="dark"] .contact-page .field-hint{color:#aaa1bd}
+
+
+/* Contact details: compact light card variant */
+.contact-page .contact-details-card{
+ background:#fff!important;color:#242137!important;border:1px solid #e8e5ef!important;
+ box-shadow:0 14px 38px rgba(35,24,65,.065)!important;
+}
+.contact-page .contact-details-card:after{display:none!important}
+.contact-page .contact-details-card h3{color:#211a35!important}
+.contact-page .contact-details-card .contact-intro{color:#6c687c!important;margin-bottom:14px}
+.contact-page .contact-details-card .contact-card-icon{background:#f0edfa!important;color:#4b2e83!important;width:42px;height:42px;border-radius:13px;margin-bottom:15px}
+.contact-page .contact-details-card .contactitem{border-top:1px solid #eeebf3!important;padding:13px 0!important}
+.contact-page .contact-details-card .contact-method-icon{background:#f2effa!important;color:#4b2e83!important;width:34px;height:34px;flex-basis:34px}
+.contact-page .contact-details-card .contactitem b{color:#777286!important}
+.contact-page .contact-details-card .contactitem a{color:#28243a!important}
+.contact-page .contact-details-card .contactitem a:hover{color:#4b2e83!important}
+.contact-page .contact-details-card .contact-whatsapp-btn{margin-top:14px!important;min-height:48px!important;border-radius:12px!important}
+.contact-page .contact-details-card .contact-assurance{color:#777286!important;font-size:.72rem!important;margin-top:13px!important}
+.contact-page .contact-details-card .contact-assurance i{color:#4b2e83!important}
