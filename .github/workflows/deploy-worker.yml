@@ -76,8 +76,9 @@ jobs:
               -o "/tmp/market-$section.json" -w "%{http_code}" "$BASE_URL/api/market?section=$section")
             if [[ "$market_code" != "200" ]]; then
               if [[ "$section" == "trending" ]] && jq -e '.error == "not_configured"' "/tmp/market-$section.json" >/dev/null 2>&1; then
-                echo "::error::Market Insights is NOT configured in the production Worker. Add INDIANAPI_KEY under Workers & Pages > dhanvin-assets > Settings > Variables and Secrets > Production, save it as a Secret, and deploy the Worker."
-                exit 1
+                echo "::warning::Market Insights is intentionally on hold: INDIANAPI_KEY is not configured in the production Worker. Contact page and Worker deployment can continue; Market Insights API checks are skipped until the key is configured."
+                echo "Market Insights API checks skipped because the production secret is not configured."
+                exit 0
               fi
               echo "::error::Market Insights section '$section' returned HTTP $market_code. Check INDIANAPI_KEY, IndianAPI plan access, endpoint availability, and API credits."
               cat "/tmp/market-$section.json"
