@@ -387,3 +387,59 @@ html[data-theme="dark"] .contact-page .contact-form-disclaimer,html[data-theme="
 .contact-page .contact-details-card .contact-whatsapp-btn{margin-top:14px!important;min-height:48px!important;border-radius:12px!important}
 .contact-page .contact-details-card .contact-assurance{color:#777286!important;font-size:.72rem!important;margin-top:13px!important}
 .contact-page .contact-details-card .contact-assurance i{color:#4b2e83!important}
+
+
+/* Contact page: conventional, clear and professional layout */
+.contact-page .contact-hero{background:#f5f3fa!important;color:#211a35!important;padding:64px 0 58px!important}
+.contact-page .contact-hero:after{display:none!important}
+.contact-page .contact-hero .crumb{color:#777286!important;margin-bottom:18px!important}
+.contact-page .contact-hero .kicker{color:#4b2e83!important}
+.contact-page .contact-hero h1{color:#211a35!important;font-size:clamp(2.25rem,4.5vw,3.6rem)!important;max-width:760px!important;letter-spacing:-.04em!important}
+.contact-page .contact-hero h1 span{color:#4b2e83!important}
+.contact-page .contact-hero p{color:#666276!important;margin-top:16px!important}
+.contact-page .contact-hero-points{margin-top:22px!important}
+.contact-page .contact-hero-points span{color:#514c60!important}
+.contact-page .contact-hero-points i{color:#4b2e83!important}
+.contact-page .contact-section{padding:56px 0 68px!important;background:#fff!important}
+.contact-page .contact-section-heading{margin-bottom:24px!important}
+.contact-page .contactgrid{display:grid!important;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr)!important;gap:22px!important;align-items:start!important}
+.contact-page .contactbox{background:#fff!important;color:#242137!important;border:1px solid #e8e5ef!important;border-radius:16px!important;box-shadow:0 8px 26px rgba(35,24,65,.055)!important;padding:26px!important;min-height:0!important}
+.contact-page .contact-details-card:after{display:none!important}
+.contact-page .contactbox h3{color:#211a35!important}
+.contact-page .contact-intro,.contact-page .contact-form-heading p{color:#6c687c!important}
+.contact-page .contact-card-icon{width:42px!important;height:42px!important;border-radius:12px!important;background:#f1eef8!important;color:#4b2e83!important;margin-bottom:15px!important}
+.contact-page .contactitem{border-top:1px solid #eeebf3!important;padding:14px 0!important}
+.contact-page .contactitem b{color:#777286!important}
+.contact-page .contactitem a{color:#28243a!important}
+.contact-page .contactitem a:hover{color:#4b2e83!important}
+.contact-page .contact-method-icon{width:34px!important;height:34px!important;flex-basis:34px!important;background:#f2effa!important;color:#4b2e83!important}
+.contact-page .contact-whatsapp-btn{background:#1fae62!important;color:#fff!important;border:0!important;border-radius:10px!important;min-height:46px!important}
+.contact-page .contact-assurance{color:#777286!important;font-size:.74rem!important}
+.contact-page .contact-assurance i{color:#4b2e83!important}
+.contact-page .contact-response-note{background:#faf9fc!important;border:1px solid #eae7f0!important;border-radius:12px!important;color:#666276!important}
+.contact-page .contact-response-note>i{color:#4b2e83!important}
+.contact-page .contact-response-note b{color:#28243a!important}
+.contact-page .formfield input,.contact-page .formfield select,.contact-page .formfield textarea{background:#fff!important;border:1px solid #dedbe6!important;border-radius:9px!important}
+.contact-page .contact-submit{background:#4b2e83!important;border-radius:10px!important}
+.contact-page .contact-form-disclaimer{max-width:540px;margin:10px auto 0!important}
+.contact-page .contact-bottom-cta{background:#f5f3fa!important;color:#211a35!important;padding:30px 0!important}
+.contact-page .contact-bottom-cta span{color:#4b2e83!important}
+.contact-page .contact-bottom-cta h2{color:#211a35!important}
+.contact-page .contact-bottom-cta .btn{background:#4b2e83!important;color:#fff!important}
+@media(max-width:760px){
+ .contact-page .contact-hero{padding:46px 0 40px!important}
+ .contact-page .contact-section{padding:38px 0 48px!important}
+ .contact-page .contactgrid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ .contact-page .contactbox{padding:21px!important}
+ .contact-page .contact-form-grid{grid-template-columns:minmax(0,1fr)!important}
+ .contact-page .contact-form-grid .formfield.full{grid-column:1/-1!important}
+ .contact-page .contact-section-heading{gap:14px!important}
+}
+html[data-theme="dark"] .contact-page .contact-hero{background:#211832!important}
+html[data-theme="dark"] .contact-page .contact-hero h1,html[data-theme="dark"] .contact-page .contact-bottom-cta h2{color:#f5f1ff!important}
+html[data-theme="dark"] .contact-page .contact-hero p,html[data-theme="dark"] .contact-page .contact-hero-points span{color:#c7bfd5!important}
+html[data-theme="dark"] .contact-page .contact-section{background:#171123!important}
+html[data-theme="dark"] .contact-page .contactbox{background:#211832!important;border-color:#3a2c53!important;color:#f0efff!important}
+html[data-theme="dark"] .contact-page .contactbox h3,html[data-theme="dark"] .contact-page .contactitem a,html[data-theme="dark"] .contact-page .contact-response-note b{color:#f0efff!important}
+html[data-theme="dark"] .contact-page .contact-intro,html[data-theme="dark"] .contact-page .contact-form-heading p,html[data-theme="dark"] .contact-page .contactitem b,html[data-theme="dark"] .contact-page .contact-assurance{color:#bbb4ce!important}
+html[data-theme="dark"] .contact-page .contact-bottom-cta{background:#211832!important}
