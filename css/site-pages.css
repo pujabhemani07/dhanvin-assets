@@ -331,11 +331,11 @@ html[data-theme="dark"] .about-page .founders-section .founder-photo-frame{
 .contact-page #contact-form-status{color:#28734c;font-size:.8rem;line-height:1.5;margin-top:8px}
 .contact-page :is(a,button,input,select,textarea):focus-visible{outline:3px solid #48d3c6;outline-offset:3px}
 .contact-page [hidden]{display:none!important}
-.contact-page~.contact-bottom-cta{padding:34px 0;background:linear-gradient(110deg,#21163e,#30205a 60%,#214478);color:#fff}
-.contact-page~.contact-bottom-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.contact-page~.contact-bottom-cta span{font-size:.7rem;font-weight:800;letter-spacing:.12em;color:#83e1d4}
-.contact-page~.contact-bottom-cta h2{color:#fff;font-size:clamp(1.3rem,2.5vw,2rem);margin-top:7px}
-.contact-page~.contact-bottom-cta .btn{background:#fff;color:#30205a;flex:0 0 auto}
+.contact-page .contact-bottom-cta{padding:34px 0;background:linear-gradient(110deg,#21163e,#30205a 60%,#214478);color:#fff}
+.contact-page .contact-bottom-cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.contact-page .contact-bottom-cta span{font-size:.7rem;font-weight:800;letter-spacing:.12em;color:#83e1d4}
+.contact-page .contact-bottom-cta h2{color:#fff;font-size:clamp(1.3rem,2.5vw,2rem);margin-top:7px}
+.contact-page .contact-bottom-cta .btn{background:#fff;color:#30205a;flex:0 0 auto}
 @media(max-width:900px){
  .contact-page .contact-grid-new{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
  .contact-page .contact-section-heading{align-items:flex-start;flex-direction:column}
@@ -348,8 +348,8 @@ html[data-theme="dark"] .about-page .founders-section .founder-photo-frame{
  .contact-page .contact-form-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px}
  .contact-page .formfield.full{grid-column:auto}
  .contact-page .contact-response-note{width:100%}
- .contact-page~.contact-bottom-cta .wrap{align-items:flex-start;flex-direction:column}
- .contact-page~.contact-bottom-cta .btn{width:100%;justify-content:center}
+ .contact-page .contact-bottom-cta .wrap{align-items:flex-start;flex-direction:column}
+ .contact-page .contact-bottom-cta .btn{width:100%;justify-content:center}
 }
 @media(max-width:380px){
  .contact-page .contact-hero-points{display:grid;gap:10px}
