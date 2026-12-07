@@ -6,7 +6,7 @@
   var root = document.getElementById('liveMarket'); if (!root) return;
   var preview = /[?&]preview=1/.test(location.search);
   var demo = /[?&]demo=1/.test(location.search);   // layout preview with clearly-labelled SAMPLE data (never used on the normal page)
-  var REFRESH = 7200000, state = {}, hiddenAll = false;
+  var REFRESH = 43200000, state = {}, hiddenAll = false;
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function fmt(v, d) { return v == null ? '\u2014' : Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d }); }
