@@ -76,8 +76,8 @@ jobs:
               -o "/tmp/market-$section.json" -w "%{http_code}" "$BASE_URL/api/market?section=$section")
             if [[ "$market_code" != "200" ]]; then
               if [[ "$section" == "trending" ]] && jq -e '.error == "not_configured"' "/tmp/market-$section.json" >/dev/null 2>&1; then
-                echo "::warning::Ticker API is healthy, but Market Insights is not configured. Add INDIANAPI_KEY as a Cloudflare Worker secret to enable all four dashboard sections."
-                exit 0
+                echo "::error::Market Insights is NOT configured in the production Worker. Add INDIANAPI_KEY under Workers & Pages > dhanvin-assets > Settings > Variables and Secrets > Production, save it as a Secret, and deploy the Worker."
+                exit 1
               fi
               echo "::error::Market Insights section '$section' returned HTTP $market_code. Check INDIANAPI_KEY, IndianAPI plan access, endpoint availability, and API credits."
               cat "/tmp/market-$section.json"
