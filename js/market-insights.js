@@ -6,7 +6,7 @@
   var root = document.getElementById('liveMarket'); if (!root) return;
   var preview = /[?&]preview=1/.test(location.search);
   var demo = /[?&]demo=1/.test(location.search);   // layout preview with clearly-labelled SAMPLE data (never used on the normal page)
-  var REFRESH = 300000, state = {}, hiddenAll = false;
+  var REFRESH = 7200000, state = {}, hiddenAll = false;
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function fmt(v, d) { return v == null ? '\u2014' : Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -124,7 +124,7 @@
       })
       .catch(function () { fail(sec, 'network'); });
   }
-  function loadAll() { if (document.hidden || hiddenAll) return; Object.keys(CARDS).forEach(load); }
+  function loadAll() { if (document.hidden || hiddenAll) return; var sections=Object.keys(CARDS); sections.reduce(function(chain,sec){return chain.then(function(){return load(sec);}).then(function(){return new Promise(function(resolve){setTimeout(resolve,1100);});});},Promise.resolve()); }
   loadAll();
   setInterval(loadAll, REFRESH);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) loadAll(); });
