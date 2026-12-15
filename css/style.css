@@ -794,3 +794,137 @@ body.menu-open{overflow:hidden!important;touch-action:none}
 @media(min-width:700px) and (max-width:1099px){#services .cards-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#services .service-card{grid-column:auto!important}}
 @media(max-width:699px){#services .cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#services .service-card{grid-column:auto!important}}
 @media(max-width:420px){#services .cards-grid{grid-template-columns:1fr!important}}
+
+
+/* FINANCIAL JOURNEY SECTION — CARD LAYOUT FIX */
+.financial-journey-section{
+  position:relative;
+  padding:clamp(64px,7vw,96px) 0!important;
+  overflow:hidden;
+  background:linear-gradient(180deg,#F8F9FC 0%,#F1F3FA 100%);
+}
+.financial-journey-section .container{max-width:1240px}
+.financial-journey-section .section-header{
+  max-width:780px;
+  margin:0 auto 42px!important;
+  text-align:center;
+}
+.financial-journey-section .section-badge{margin-bottom:14px}
+.financial-journey-section .section-title{
+  margin:0 auto 14px;
+  font-size:clamp(2rem,3.3vw,2.8rem);
+  line-height:1.18;
+  letter-spacing:-.035em;
+}
+.financial-journey-section .section-subtitle{
+  max-width:690px;
+  margin:0 auto;
+  font-size:1rem;
+  line-height:1.75;
+}
+.financial-journey-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+.financial-journey-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+  min-height:238px;
+  padding:28px 25px 26px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #E7E9F1;
+  border-radius:18px;
+  box-shadow:0 8px 26px rgba(37,42,76,.055);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.financial-journey-card::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:3px;
+  background:var(--gradient-primary);
+  opacity:0;
+  transition:opacity .25s ease;
+}
+.financial-journey-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(75,46,131,.25);
+  box-shadow:0 16px 36px rgba(37,42,76,.11);
+}
+.financial-journey-card:hover::before{opacity:1}
+.financial-journey-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 52px;
+  width:52px;
+  height:52px;
+  margin:0 0 22px;
+  border-radius:15px;
+  background:linear-gradient(135deg,rgba(75,46,131,.11),rgba(36,72,216,.10));
+  color:var(--primary);
+  font-size:1.25rem;
+}
+.financial-journey-card h3{
+  margin:0 0 10px;
+  font-family:var(--font-heading);
+  font-size:1.08rem;
+  font-weight:700;
+  line-height:1.35;
+  color:var(--text-primary);
+}
+.financial-journey-card p{
+  margin:0;
+  color:var(--text-secondary);
+  font-size:.9rem;
+  line-height:1.7;
+}
+[data-theme="dark"] .financial-journey-section{
+  background:linear-gradient(180deg,#151027 0%,#100d1c 100%);
+}
+[data-theme="dark"] .financial-journey-card{
+  background:var(--bg-card);
+  border-color:var(--border-color);
+  box-shadow:var(--shadow-sm);
+}
+[data-theme="dark"] .financial-journey-card h3{color:var(--text-primary)}
+[data-theme="dark"] .financial-journey-card p{color:var(--text-secondary)}
+@media(max-width:1000px){
+  .financial-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .financial-journey-card{min-height:220px}
+}
+@media(max-width:600px){
+  .financial-journey-section{padding:54px 0!important}
+  .financial-journey-section .section-header{margin-bottom:26px!important}
+  .financial-journey-section .section-title{font-size:clamp(1.75rem,7vw,2.2rem);line-height:1.2}
+  .financial-journey-section .section-subtitle{font-size:.92rem}
+  .financial-journey-grid{grid-template-columns:1fr;gap:12px}
+  .financial-journey-card{
+    min-height:0;
+    display:grid;
+    grid-template-columns:48px minmax(0,1fr);
+    column-gap:15px;
+    align-items:start;
+    padding:19px;
+    border-radius:15px;
+  }
+  .financial-journey-icon{
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:48px;height:48px;flex-basis:48px;
+    margin:0;
+    border-radius:13px;
+  }
+  .financial-journey-card h3{grid-column:2;margin:1px 0 5px;font-size:1rem}
+  .financial-journey-card p{grid-column:2;font-size:.86rem;line-height:1.6}
+}
+@media(prefers-reduced-motion:reduce){
+  .financial-journey-card,.financial-journey-card::before{transition:none}
+  .financial-journey-card:hover{transform:none}
+}
