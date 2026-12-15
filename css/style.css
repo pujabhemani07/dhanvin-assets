@@ -653,8 +653,10 @@ img,svg,video,canvas,iframe{max-width:100%}
  .hero-illustration{min-height:320px!important;width:100%!important;max-width:100%!important;margin:0 auto!important}
  .hero-svg{width:100%!important;max-width:460px!important;height:auto!important}
  .float-card-1{top:2%!important;right:0!important}.float-card-2{bottom:24%!important;left:0!important}.float-card-3{bottom:0!important;right:2%!important}
- .hero-stats{grid-template-columns:1fr!important;gap:0!important;margin:24px 18px 0!important;width:auto!important}
- .hero-stats>*{padding:14px!important;border-right:0!important;border-bottom:1px solid var(--border-color)!important}
+ .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;margin:24px 18px 0!important;width:auto!important;padding:12px 8px!important}
+ .hero-stats .stat-divider{display:none!important}
+ .hero-stats .stat-item{padding:12px 6px!important;text-align:center!important;border-bottom:1px solid var(--border-color)!important}
+ .hero-stats .stat-item:nth-child(7){border-bottom:0!important}
  .hero-wave{height:44px!important}.hero-wave svg{height:44px!important}
  .section,.section-padding{padding-block:52px!important}
  .container,.wrap{width:min(100% - 30px,1180px)!important}
@@ -755,9 +757,10 @@ img,svg,video,canvas,iframe{max-width:100%}
  .float-card-1{right:0!important;top:3%!important}
  .float-card-2{left:0!important;bottom:28%!important}
  .float-card-3{right:0!important;bottom:2%!important}
- .hero-stats{grid-template-columns:1fr!important;gap:0!important;padding:8px 12px!important}
- .hero-stats .stat-item{display:flex!important;align-items:center!important;justify-content:space-between!important;text-align:left!important;padding:12px 5px!important;border-right:0!important;border-bottom:1px solid var(--border-color)!important}
- .hero-stats .stat-item:last-child{border-bottom:0!important}
+ .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;padding:8px 8px!important}
+ .hero-stats .stat-divider{display:none!important}
+ .hero-stats .stat-item{display:block!important;text-align:center!important;padding:12px 4px!important;border-right:0!important;border-bottom:1px solid var(--border-color)!important}
+ .hero-stats .stat-item:nth-child(7){border-bottom:0!important}
  .section-padding{padding:58px 0!important}
  .section-title{font-size:clamp(1.7rem,7vw,2.3rem)!important}
  .container,.wrap{width:calc(100% - 30px)!important}
