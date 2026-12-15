@@ -651,13 +651,7 @@ html[data-theme="dark"] main.contact-page .contact-hero p{color:#c6bfd5!importan
   background:linear-gradient(145deg,#fff 0%,#f2efff 100%);
   border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 60px rgba(47,39,100,.13),inset 0 0 0 8px rgba(75,46,131,.035);
 }
-.about-page .about-visual-mark{
-  display:grid;place-items:center;width:62px;height:62px;margin-bottom:8px;border-radius:20px;
-  color:#fff;background:linear-gradient(145deg,#4b2e83,#2949c6);
-  font:800 37px/1 Poppins,sans-serif;box-shadow:0 8px 20px rgba(57,51,142,.22);
-}
-.about-page .about-visual-brand{font:700 17px/1.2 Poppins,sans-serif;letter-spacing:.19em;color:#282044}
-.about-page .about-visual-caption{margin-top:4px;font-size:9px;letter-spacing:.16em;color:#89849a}
+.about-page .about-visual-logo{display:block;width:145px;max-width:82%;height:auto;max-height:75px;object-fit:contain}
 .about-page .about-visual-step{
   position:absolute;z-index:2;display:flex;align-items:center;gap:12px;min-width:190px;
   padding:13px 16px;border:1px solid rgba(255,255,255,.9);border-radius:15px;
@@ -683,8 +677,8 @@ html[data-theme="dark"] .about-page .about-hero{
 }
 html[data-theme="dark"] .about-page .about-hero p,html[data-theme="dark"] .about-page .about-hero .crumb,html[data-theme="dark"] .about-page .about-hero .crumb a{color:#c4bad9}
 html[data-theme="dark"] .about-page .about-visual-core{background:linear-gradient(145deg,#29213f,#1d1930);border-color:rgba(255,255,255,.08)}
-html[data-theme="dark"] .about-page .about-visual-brand,html[data-theme="dark"] .about-page .about-visual-step strong{color:#f2efff}
-html[data-theme="dark"] .about-page .about-visual-caption,html[data-theme="dark"] .about-page .about-visual-step small{color:#c4bad9}
+html[data-theme="dark"] .about-page .about-visual-step strong{color:#f2efff}
+html[data-theme="dark"] .about-page .about-visual-step small{color:#c4bad9}
 html[data-theme="dark"] .about-page .about-visual-step{background:rgba(35,29,57,.9);border-color:rgba(255,255,255,.1)}
 html[data-theme="dark"] .about-page .about-hero-secondary{color:#d8cefa;border-color:rgba(216,206,250,.35);background:rgba(255,255,255,.04)}
 @media(max-width:900px){
@@ -703,8 +697,7 @@ html[data-theme="dark"] .about-page .about-hero-secondary{color:#d8cefa;border-c
   .about-page .about-visual-orbit-one{width:290px;height:240px}
   .about-page .about-visual-orbit-two{width:240px;height:300px}
   .about-page .about-visual-core{width:155px;height:155px}
-  .about-page .about-visual-mark{width:52px;height:52px;font-size:31px}
-  .about-page .about-visual-brand{font-size:14px}
+  .about-page .about-visual-logo{width:125px;max-height:64px}
   .about-page .about-visual-step{min-width:164px;padding:10px 11px;gap:9px}
   .about-page .about-visual-step-one{top:10px;left:0}
   .about-page .about-visual-step-two{top:43%;right:-2px}
