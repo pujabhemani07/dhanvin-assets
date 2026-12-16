@@ -781,3 +781,55 @@ html[data-theme="dark"] .about-page .about-hero-secondary{color:#d8cefa;border-c
     object-position:center 35%!important;
   }
 }
+
+
+/* Founder portrait correction v2 — square backing panels, controlled portrait crop */
+.about-page .founders-section .founder-profile .founder-photo-frame.founder-photo-square{
+  box-sizing:border-box!important;
+  width:190px!important;
+  height:190px!important;
+  min-width:190px!important;
+  min-height:190px!important;
+  max-width:190px!important;
+  max-height:190px!important;
+  aspect-ratio:1/1!important;
+  flex:0 0 190px!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  border-radius:16px!important;
+}
+.about-page .founders-section .founder-profile .founder-photo-frame.founder-photo-square > img.founder-photo{
+  box-sizing:border-box!important;
+  width:150px!important;
+  height:150px!important;
+  min-width:150px!important;
+  min-height:150px!important;
+  max-width:150px!important;
+  max-height:150px!important;
+  object-fit:cover!important;
+  object-position:center top!important;
+  border-radius:50%!important;
+  flex:none!important;
+}
+.about-page .founders-section .founder-profile:nth-child(2) .founder-photo-frame.founder-photo-square > img.founder-photo{
+  object-position:center 35%!important;
+}
+@media(max-width:600px){
+  .about-page .founders-section .founder-profile .founder-photo-frame.founder-photo-square{
+    width:112px!important;height:112px!important;
+    min-width:112px!important;min-height:112px!important;
+    max-width:112px!important;max-height:112px!important;
+    flex-basis:112px!important;
+  }
+  .about-page .founders-section .founder-profile .founder-photo-frame.founder-photo-square > img.founder-photo{
+    width:88px!important;height:88px!important;
+    min-width:88px!important;min-height:88px!important;
+    max-width:88px!important;max-height:88px!important;
+    object-position:center top!important;
+  }
+  .about-page .founders-section .founder-profile:nth-child(2) .founder-photo-frame.founder-photo-square > img.founder-photo{
+    object-position:center 35%!important;
+  }
+}
