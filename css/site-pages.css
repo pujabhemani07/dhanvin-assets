@@ -244,6 +244,20 @@ html[data-theme="dark"] .about-page .founder-photo-frame{
   line-height:1.8;
   overflow-wrap:anywhere;
 }
+
+/* Keep both founders' portraits in identical circular frames */
+.about-page .founders-section .founder-profile:first-child .founder-photo-frame{
+  height:190px;
+  border-radius:16px;
+}
+.about-page .founders-section .founder-profile:first-child .founder-photo{
+  width:150px;
+  height:150px;
+  flex:0 0 150px;
+  object-fit:cover;
+  object-position:center 22%;
+  border-radius:50%;
+}
 @media(max-width:1100px){
   .about-page .founders-section .founder-grid{grid-template-columns:1fr}
   .about-page .founders-section .founder-profile{grid-template-columns:190px minmax(0,1fr)}
