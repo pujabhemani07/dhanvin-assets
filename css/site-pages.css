@@ -1046,3 +1046,104 @@ html[data-theme="dark"] .about-page .founders-section .founder-info p{color:#c9c
  .about-page .founders-section .founder-profile{grid-template-columns:1fr!important}
  .about-page .founders-section .founder-profile .founder-photo-frame.founder-photo-square{margin:0 auto!important}
 }
+
+
+/* Founder section final v5 — explicit cache-busted layout and uncropped Dhaval portrait */
+#founders .founder-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:26px!important;
+  align-items:stretch!important;
+}
+#founders .founder-profile{
+  display:grid!important;
+  grid-template-columns:190px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:24px!important;
+  min-width:0!important;
+  min-height:270px!important;
+  padding:26px!important;
+  border:1px solid #e2deea!important;
+  border-radius:22px!important;
+  background:#fff!important;
+  box-shadow:0 14px 36px rgba(36,25,62,.08)!important;
+}
+#founders .founder-photo-frame.founder-photo-square{
+  box-sizing:border-box!important;
+  width:190px!important;height:190px!important;
+  min-width:190px!important;min-height:190px!important;
+  max-width:190px!important;max-height:190px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:10px!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,#f0edf8,#eaf2f5)!important;
+  overflow:hidden!important;
+}
+#founders .founder-photo-frame > img.founder-photo{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:cover!important;
+  border-radius:14px!important;
+}
+#founders .founder-profile:first-child .founder-photo-frame > img.founder-photo{
+  object-position:center 45%!important;
+}
+#founders .founder-profile:nth-child(2) .founder-photo-frame > img.founder-photo{
+  width:auto!important;
+  max-width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  border-radius:12px!important;
+}
+#founders .founder-info{min-width:0!important}
+#founders .founder-info .kicker{
+  margin:0 0 8px!important;
+  font-size:11px!important;
+  line-height:1.4!important;
+  letter-spacing:.15em!important;
+  font-weight:700!important;
+  color:#60458e!important;
+}
+#founders .founder-info h3{
+  margin:0 0 12px!important;
+  font-size:25px!important;
+  line-height:1.25!important;
+  color:#241942!important;
+}
+#founders .founder-info p{
+  margin:0!important;
+  max-width:48ch!important;
+  font-size:15px!important;
+  line-height:1.72!important;
+  color:#625e6d!important;
+  overflow-wrap:break-word!important;
+}
+@media(max-width:1050px){
+ #founders .founder-grid{grid-template-columns:1fr!important;max-width:760px!important;margin-inline:auto!important}
+}
+@media(max-width:640px){
+ #founders .founder-profile{
+  grid-template-columns:116px minmax(0,1fr)!important;
+  gap:16px!important;padding:17px!important;min-height:0!important;
+ }
+ #founders .founder-photo-frame.founder-photo-square{
+  width:116px!important;height:116px!important;
+  min-width:116px!important;min-height:116px!important;
+  max-width:116px!important;max-height:116px!important;
+  padding:7px!important;
+ }
+ #founders .founder-info h3{font-size:20px!important;margin-bottom:8px!important}
+ #founders .founder-info p{font-size:13px!important;line-height:1.62!important}
+}
+@media(max-width:390px){
+ #founders .founder-profile{grid-template-columns:1fr!important}
+ #founders .founder-photo-frame.founder-photo-square{margin-inline:auto!important}
+}
+html[data-theme="dark"] #founders .founder-profile{
+ background:#211832!important;border-color:#403254!important;
+}
+html[data-theme="dark"] #founders .founder-info h3{color:#f2efff!important}
+html[data-theme="dark"] #founders .founder-info p{color:#d0c9dc!important}
