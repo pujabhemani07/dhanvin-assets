@@ -1149,25 +1149,11 @@ html[data-theme="dark"] #founders .founder-info h3{color:#f2efff!important}
 html[data-theme="dark"] #founders .founder-info p{color:#d0c9dc!important}
 
 
-/* ABOUT PAGE HEADER — match the homepage ticker + centered floating navigation */
-.about-page ~ .site-nav{}
-body:has(.about-page) .ticker-wrap{
-  display:flex!important;
-  width:100%!important;
-  min-height:40px!important;
-  margin:0!important;
-  padding:0 10px!important;
-  align-items:center!important;
-  background:#321d59!important;
-  color:#fff!important;
-  overflow:hidden!important;
-  position:relative!important;
-  z-index:20!important;
-}
+/* ABOUT PAGE HEADER — centered floating navigation matching the supplied reference, without market ticker */
 body:has(.about-page) .site-nav{
   box-sizing:border-box!important;
   position:sticky!important;
-  top:10px!important;
+  top:12px!important;
   z-index:1500!important;
   width:min(1400px,calc(100% - 44px))!important;
   min-height:68px!important;
@@ -1202,19 +1188,15 @@ body:has(.about-page) .site-nav>.navlinks a.active{
 }
 body:has(.about-page) .site-nav>.nav-actions{margin-left:auto!important}
 @media(max-width:760px){
- body:has(.about-page) .ticker-wrap{min-height:38px!important;padding:5px 0!important}
- body:has(.about-page) .site-nav{
-  width:calc(100% - 24px)!important;
-  min-height:60px!important;height:60px!important;
-  margin:8px auto 0!important;
-  top:6px!important;
-  padding:6px 12px!important;
-  border-radius:22px!important;
- }
- body:has(.about-page) .site-nav>.navlinks{display:none!important}
- body:has(.about-page) .site-nav>.hamb{display:inline-flex!important;margin-left:auto!important}
- body:has(.about-page) .site-nav>.nav-actions .consult{display:none!important}
-}
-@media(prefers-reduced-motion:reduce){
- body:has(.about-page) .ticker-wrap .marquee-inner-ticker{animation:none!important}
+  body:has(.about-page) .site-nav{
+    width:calc(100% - 24px)!important;
+    min-height:60px!important;height:60px!important;
+    margin:8px auto 0!important;
+    top:6px!important;
+    padding:6px 12px!important;
+    border-radius:22px!important;
+  }
+  body:has(.about-page) .site-nav>.navlinks{display:none!important}
+  body:has(.about-page) .site-nav>.hamb{display:inline-flex!important;margin-left:auto!important}
+  body:has(.about-page) .site-nav>.nav-actions .consult{display:none!important}
 }
