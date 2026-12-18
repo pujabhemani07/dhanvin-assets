@@ -833,3 +833,35 @@ html[data-theme="dark"] .about-page .about-hero-secondary{color:#d8cefa;border-c
     object-position:center 35%!important;
   }
 }
+
+
+/* Founder presentation v3: Vikaas first, Dhaval second; consistent square image panels */
+.about-page .founders-section .founder-profile .founder-photo-frame.founder-photo-square{
+  width:178px!important;height:178px!important;min-width:178px!important;min-height:178px!important;
+  max-width:178px!important;max-height:178px!important;aspect-ratio:1/1!important;
+  flex:0 0 178px!important;border-radius:15px!important;padding:0!important;
+  display:grid!important;place-items:center!important;overflow:hidden!important;
+}
+.about-page .founders-section .founder-profile .founder-photo-frame.founder-photo-square > img.founder-photo{
+  width:146px!important;height:146px!important;min-width:146px!important;min-height:146px!important;
+  max-width:146px!important;max-height:146px!important;aspect-ratio:1/1!important;
+  border-radius:50%!important;object-fit:cover!important;flex:none!important;
+}
+.about-page .founders-section .founder-profile:first-child .founder-photo-frame > img.founder-photo{
+  object-position:center 36%!important;
+}
+.about-page .founders-section .founder-profile:nth-child(2) .founder-photo-frame > img.founder-photo{
+  object-position:center 10%!important;
+}
+@media(max-width:600px){
+ .about-page .founders-section .founder-profile .founder-photo-frame.founder-photo-square{
+  width:112px!important;height:112px!important;min-width:112px!important;min-height:112px!important;
+  max-width:112px!important;max-height:112px!important;flex-basis:112px!important;
+ }
+ .about-page .founders-section .founder-profile .founder-photo-frame.founder-photo-square > img.founder-photo{
+  width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;
+  max-width:88px!important;max-height:88px!important;
+ }
+ .about-page .founders-section .founder-profile:first-child .founder-photo-frame > img.founder-photo{object-position:center 36%!important}
+ .about-page .founders-section .founder-profile:nth-child(2) .founder-photo-frame > img.founder-photo{object-position:center 10%!important}
+}
