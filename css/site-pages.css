@@ -1147,3 +1147,74 @@ html[data-theme="dark"] #founders .founder-profile{
 }
 html[data-theme="dark"] #founders .founder-info h3{color:#f2efff!important}
 html[data-theme="dark"] #founders .founder-info p{color:#d0c9dc!important}
+
+
+/* ABOUT PAGE HEADER — match the homepage ticker + centered floating navigation */
+.about-page ~ .site-nav{}
+body:has(.about-page) .ticker-wrap{
+  display:flex!important;
+  width:100%!important;
+  min-height:40px!important;
+  margin:0!important;
+  padding:0 10px!important;
+  align-items:center!important;
+  background:#321d59!important;
+  color:#fff!important;
+  overflow:hidden!important;
+  position:relative!important;
+  z-index:20!important;
+}
+body:has(.about-page) .site-nav{
+  box-sizing:border-box!important;
+  position:sticky!important;
+  top:10px!important;
+  z-index:1500!important;
+  width:min(1400px,calc(100% - 44px))!important;
+  min-height:68px!important;
+  height:68px!important;
+  margin:12px auto 0!important;
+  padding:7px 24px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:clamp(10px,1.15vw,17px)!important;
+  border:1px solid rgba(75,46,131,.10)!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.97)!important;
+  box-shadow:0 12px 38px rgba(32,20,67,.12)!important;
+}
+body:has(.about-page) .site-nav>.brand-logo{
+  flex:0 0 clamp(150px,14vw,180px)!important;
+  width:clamp(150px,14vw,180px)!important;
+  max-width:180px!important;
+}
+body:has(.about-page) .site-nav>.navlinks{
+  flex:1 1 auto!important;
+  justify-content:center!important;
+  gap:clamp(9px,1.05vw,16px)!important;
+}
+body:has(.about-page) .site-nav>.navlinks a{
+  white-space:nowrap!important;
+  font-size:clamp(10px,.84vw,12px)!important;
+}
+body:has(.about-page) .site-nav>.navlinks a.active{
+  color:#4b2e83!important;
+  font-weight:700!important;
+}
+body:has(.about-page) .site-nav>.nav-actions{margin-left:auto!important}
+@media(max-width:760px){
+ body:has(.about-page) .ticker-wrap{min-height:38px!important;padding:5px 0!important}
+ body:has(.about-page) .site-nav{
+  width:calc(100% - 24px)!important;
+  min-height:60px!important;height:60px!important;
+  margin:8px auto 0!important;
+  top:6px!important;
+  padding:6px 12px!important;
+  border-radius:22px!important;
+ }
+ body:has(.about-page) .site-nav>.navlinks{display:none!important}
+ body:has(.about-page) .site-nav>.hamb{display:inline-flex!important;margin-left:auto!important}
+ body:has(.about-page) .site-nav>.nav-actions .consult{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(.about-page) .ticker-wrap .marquee-inner-ticker{animation:none!important}
+}
