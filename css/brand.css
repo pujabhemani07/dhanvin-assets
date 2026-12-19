@@ -679,3 +679,328 @@ html[data-theme="dark"] .brand-logo img.logo-dark{
   .site-nav>.navlinks>a,.navbar .nav-link{font-size:11px!important}
   .site-nav>.nav-actions .consult,.navbar .nav-actions .btn{padding-inline:14px!important;font-size:11px!important}
 }
+
+
+/* SITE-WIDE HEADER ALIGNMENT — match the homepage floating navigation pill.
+   Scope is limited to inner-page headers; homepage header remains untouched. */
+nav.site-nav{
+  position:absolute!important;
+  z-index:1500!important;
+  top:53px!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(1380px,calc(100% - 90px))!important;
+  max-width:none!important;
+  height:70px!important;
+  min-height:70px!important;
+  margin:0!important;
+  padding:7px 20px!important;
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:clamp(10px,1.2vw,18px)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:38px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 14px 38px rgba(48,32,82,.10)!important;
+  backdrop-filter:blur(18px)!important;
+  -webkit-backdrop-filter:blur(18px)!important;
+}
+nav.site-nav>.brand-logo{
+  display:flex!important;
+  flex:0 0 clamp(150px,15vw,185px)!important;
+  width:clamp(150px,15vw,185px)!important;
+  max-width:185px!important;
+  height:52px!important;
+  margin:0!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+}
+nav.site-nav>.brand-logo img{
+  display:block!important;
+  width:100%!important;
+  height:46px!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+}
+nav.site-nav>.navlinks{
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:nowrap!important;
+  gap:clamp(9px,1.05vw,16px)!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+nav.site-nav>.navlinks>a{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:40px!important;
+  padding:0!important;
+  font:500 clamp(10px,.84vw,12px)/1.2 Inter,sans-serif!important;
+  white-space:nowrap!important;
+  position:relative!important;
+}
+nav.site-nav>.navlinks>a:hover,
+nav.site-nav>.navlinks>a.active{
+  color:#4b2e83!important;
+  font-weight:700!important;
+}
+nav.site-nav>.navlinks>a.active:after{
+  content:""!important;
+  position:absolute!important;
+  left:50%!important;
+  bottom:0!important;
+  transform:translateX(-50%)!important;
+  width:20px!important;
+  height:3px!important;
+  border-radius:2px!important;
+  background:#4b2e83!important;
+}
+nav.site-nav>.nav-actions{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:9px!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+nav.site-nav>.nav-actions .theme{
+  display:grid!important;
+  flex:0 0 43px!important;
+  width:43px!important;
+  height:43px!important;
+  place-items:center!important;
+  border:1px solid #ddd8e8!important;
+  border-radius:50%!important;
+  background:#fff!important;
+  color:#4b2e83!important;
+}
+nav.site-nav>.nav-actions .consult{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:14px 22px!important;
+  border-radius:25px!important;
+  background:linear-gradient(100deg,#4b2e83,#2448d8)!important;
+  color:#fff!important;
+  font:700 11px Poppins,sans-serif!important;
+  white-space:nowrap!important;
+}
+nav.site-nav>.hamb{display:none!important}
+
+/* Service-detail pages use a different HTML header; give it the same outer pill
+   and the same logo / links / actions alignment without changing its contents. */
+nav.navbar{
+  position:absolute!important;
+  z-index:1500!important;
+  top:53px!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(1380px,calc(100% - 90px))!important;
+  height:70px!important;
+  min-height:70px!important;
+  margin:0!important;
+  padding:7px 20px!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  border-radius:38px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 14px 38px rgba(48,32,82,.10)!important;
+  backdrop-filter:blur(18px)!important;
+  -webkit-backdrop-filter:blur(18px)!important;
+}
+nav.navbar.scrolled{
+  position:fixed!important;
+  top:12px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+}
+nav.navbar>.nav-container{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:clamp(10px,1.2vw,18px)!important;
+  width:min(1240px,100%)!important;
+  max-width:1240px!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
+nav.navbar .nav-container>.brand-logo{
+  display:flex!important;
+  flex:0 0 clamp(150px,15vw,185px)!important;
+  width:clamp(150px,15vw,185px)!important;
+  max-width:185px!important;
+  height:52px!important;
+  margin:0!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+}
+nav.navbar .nav-container>.brand-logo img{
+  display:block!important;
+  width:100%!important;
+  height:46px!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+}
+nav.navbar .nav-container>.nav-menu{
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(8px,.9vw,14px)!important;
+  margin:0!important;
+}
+nav.navbar .nav-menu>.nav-links{
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:nowrap!important;
+  gap:clamp(5px,.6vw,9px)!important;
+  margin:0!important;
+  padding:0!important;
+  list-style:none!important;
+  white-space:nowrap!important;
+}
+nav.navbar .nav-links>li{flex:0 0 auto!important}
+nav.navbar .nav-links>.dropdown{position:relative!important}
+nav.navbar .nav-link{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:40px!important;
+  padding:0 clamp(5px,.55vw,9px)!important;
+  font:500 clamp(10px,.82vw,12px)/1.2 Inter,sans-serif!important;
+  white-space:nowrap!important;
+}
+nav.navbar .nav-link.active:after{
+  bottom:0!important;
+}
+nav.navbar .nav-menu>.nav-actions{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:9px!important;
+  margin:0!important;
+  padding:0!important;
+  white-space:nowrap!important;
+}
+nav.navbar .nav-actions .theme-toggle{
+  display:grid!important;
+  flex:0 0 43px!important;
+  width:43px!important;
+  height:43px!important;
+  place-items:center!important;
+  border-radius:50%!important;
+}
+nav.navbar .nav-actions .btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:43px!important;
+  padding:0 20px!important;
+  border-radius:25px!important;
+  font:700 11px Poppins,sans-serif!important;
+  white-space:nowrap!important;
+}
+nav.navbar>.nav-container>.hamburger{display:none!important}
+
+/* Match the homepage's compact mobile header while preserving each page's
+   existing drawer/menu behavior. */
+@media(max-width:900px){
+  nav.site-nav{
+    top:42px!important;
+    width:calc(100% - 18px)!important;
+    height:60px!important;
+    min-height:60px!important;
+    padding:5px 10px!important;
+    border-radius:22px!important;
+    gap:8px!important;
+  }
+  nav.site-nav>.brand-logo{
+    flex:0 0 min(42vw,170px)!important;
+    width:min(42vw,170px)!important;
+    max-width:170px!important;
+    height:44px!important;
+  }
+  nav.site-nav>.brand-logo img{height:38px!important}
+  nav.site-nav>.navlinks,
+  nav.site-nav>.nav-actions{display:none!important}
+  nav.site-nav>.hamb{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    margin-left:auto!important;
+    border:0!important;
+    background:transparent!important;
+    color:#4b2e83!important;
+    font-size:22px!important;
+  }
+  nav.navbar{
+    top:42px!important;
+    width:calc(100% - 18px)!important;
+    height:60px!important;
+    min-height:60px!important;
+    padding:5px 10px!important;
+    border-radius:22px!important;
+  }
+  nav.navbar>.nav-container{width:100%!important;gap:8px!important}
+  nav.navbar .nav-container>.brand-logo{
+    flex:0 0 min(42vw,170px)!important;
+    width:min(42vw,170px)!important;
+    max-width:170px!important;
+    height:44px!important;
+  }
+  nav.navbar .nav-container>.brand-logo img{height:38px!important}
+  nav.navbar .nav-container>.nav-menu{display:none!important}
+  nav.navbar>.nav-container>.hamburger{
+    display:flex!important;
+    margin-left:auto!important;
+  }
+}
+@media(max-width:360px){
+  nav.site-nav>.brand-logo,
+  nav.navbar .nav-container>.brand-logo{
+    flex-basis:132px!important;
+    width:132px!important;
+  }
+  nav.site-nav>.brand-logo img,
+  nav.navbar .nav-container>.brand-logo img{height:34px!important}
+}
+html[data-theme="dark"] nav.site-nav,
+html[data-theme="dark"] nav.navbar{
+  background:rgba(15,10,30,.94)!important;
+  border-color:#2e2550!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.35)!important;
+}
+html[data-theme="dark"] nav.site-nav>.navlinks>a,
+html[data-theme="dark"] nav.navbar .nav-link{
+  color:#d0c9e3!important;
+}
+html[data-theme="dark"] nav.site-nav>.navlinks>a.active,
+html[data-theme="dark"] nav.site-nav>.navlinks>a:hover,
+html[data-theme="dark"] nav.navbar .nav-link.active,
+html[data-theme="dark"] nav.navbar .nav-link:hover{
+  color:#c9b8ff!important;
+}
+html[data-theme="dark"] nav.site-nav>.nav-actions .theme{
+  background:#251a3c!important;border-color:#45365f!important;color:#f5d36d!important;
+}
+html[data-theme="dark"] nav.navbar .nav-actions .theme-toggle{
+  background:#251a3c!important;border-color:#45365f!important;color:#f5d36d!important;
+}
