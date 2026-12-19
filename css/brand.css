@@ -1204,3 +1204,33 @@ html[data-theme="dark"] .site-nav>.nav-actions .theme,
 html[data-theme="dark"] .navbar .nav-actions .theme-toggle{
   background:#1a1130!important;color:#f0efff!important;border-color:#2e2550!important;
 }
+
+
+/* About Us uses the homepage .nav markup; keep the homepage itself untouched. */
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar{
+ position:absolute!important;z-index:1500!important;top:52px!important;left:50%!important;right:auto!important;
+ transform:translateX(-50%)!important;width:min(1360px,calc(100% - 48px))!important;height:70px!important;
+ min-height:70px!important;margin:0!important;padding:7px 20px!important;border:1px solid rgba(255,255,255,.96)!important;
+ border-radius:38px!important;background:rgba(255,255,255,.94)!important;box-shadow:0 14px 38px rgba(48,32,82,.10)!important;
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar.scrolled{position:fixed!important;top:12px!important;left:50%!important;transform:translateX(-50%)!important}
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar>.nav-inner{
+ width:min(1240px,100%)!important;max-width:1240px!important;height:100%!important;margin:0 auto!important;padding:0!important;
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:clamp(10px,1.2vw,18px)!important;
+}
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .brand-logo{flex:0 0 170px!important;width:170px!important;max-width:170px!important;height:54px!important;margin:0!important}
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .brand-logo img{width:100%!important;height:46px!important;max-width:100%!important;object-fit:contain!important;object-position:left center!important}
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .links{display:flex!important;flex:1 1 auto!important;min-width:0!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:clamp(7px,.9vw,14px)!important;margin:0!important;white-space:nowrap!important}
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .links>a,body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .links>.nav-dropdown>a{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-height:40px!important;padding:0 clamp(2px,.25vw,5px)!important;font-size:clamp(10px,.78vw,12px)!important;white-space:nowrap!important}
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .actions{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:9px!important;margin:0!important;white-space:nowrap!important}
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .actions .theme{width:43px!important;height:43px!important;flex:0 0 43px!important;border-radius:50%!important}
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .actions .consult{display:inline-flex!important;padding:14px 22px!important;border-radius:25px!important;white-space:nowrap!important}
+body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .hamb{display:none!important}
+@media(max-width:900px){
+ body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar{top:42px!important;width:calc(100% - 18px)!important;height:60px!important;min-height:60px!important;padding:5px 10px!important;border-radius:22px!important}
+ body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .links,body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .actions{display:none!important}
+ body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar .hamb{display:inline-flex!important;margin-left:auto!important}
+ body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar.scrolled{top:8px!important}
+}
+html[data-theme="dark"] body:has(> .ticker-wrap + nav.nav) > nav.nav#navbar{background:rgba(15,10,30,.94)!important;border-color:#2e2550!important}
