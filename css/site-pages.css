@@ -1384,3 +1384,46 @@ html[data-theme="dark"] body:has(.about-page) .nav-inner>.links .nav-dropdown-me
    max-width:none!important;margin:0!important;
  }
 }
+
+
+/* ABOUT HEADER — final placement match to homepage reference screenshot */
+@media(min-width:761px){
+ body:has(.about-page) .nav{
+   width:min(1408px,calc(100% - 48px))!important;
+   height:68px!important;min-height:68px!important;
+   padding:6px 20px!important;
+   border-radius:36px!important;
+ }
+ body:has(.about-page) .nav>.nav-inner{
+   width:100%!important;max-width:1276px!important;
+   height:100%!important;margin:0 auto!important;padding:0!important;
+   display:flex!important;align-items:center!important;gap:0!important;
+ }
+ body:has(.about-page) .nav-inner>.brand-logo{
+   flex:0 0 276px!important;width:276px!important;max-width:276px!important;
+   height:56px!important;margin:0!important;padding:0!important;
+ }
+ body:has(.about-page) .nav-inner>.brand-logo img{
+   display:block!important;width:185px!important;height:56px!important;
+   max-width:185px!important;object-fit:contain!important;object-position:left center!important;
+ }
+ body:has(.about-page) .nav-inner>.links{
+   flex:1 1 auto!important;min-width:0!important;height:100%!important;
+   display:flex!important;align-items:center!important;justify-content:center!important;
+   gap:clamp(16px,1.65vw,25px)!important;margin:0!important;
+ }
+ body:has(.about-page) .nav-inner>.links>a,
+ body:has(.about-page) .nav-inner>.links>.nav-dropdown>a{
+   font:500 12px Inter,sans-serif!important;padding:8px 5px!important;
+ }
+ body:has(.about-page) .nav-inner>.actions{
+   flex:0 0 auto!important;margin:0 0 0 18px!important;gap:10px!important;
+ }
+ body:has(.about-page) .nav-inner>.actions .consult{padding:14px 22px!important}
+}
+@media(max-width:1200px) and (min-width:761px){
+ body:has(.about-page) .nav>.nav-inner{max-width:100%!important}
+ body:has(.about-page) .nav-inner>.brand-logo{flex-basis:190px!important;width:190px!important}
+ body:has(.about-page) .nav-inner>.links{gap:10px!important}
+ body:has(.about-page) .nav-inner>.actions{margin-left:8px!important}
+}
