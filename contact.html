@@ -11,7 +11,7 @@
 
 <section class="contactbox contact-form-card" aria-labelledby="contact-form-title">
 <div class="contact-form-heading"><h3 id="contact-form-title">Get in Touch</h3><p>Tell us a little about what you need. Your enquiry will be prepared as a WhatsApp message to our team.</p></div>
-<form class="formgrid contact-form-grid" id="contact-enquiry-form" onsubmit="return prepareEnquiryEmail(event,this)">
+<form class="formgrid contact-form-grid" id="contact-enquiry-form" onsubmit="return prepareEnquiryWhatsApp(event,this)">
 <div class="formfield"><label for="enquiry-name">Full name <span>*</span></label><input id="enquiry-name" name="name" required maxlength="100" autocomplete="name" placeholder="Enter your full name"></div>
 <div class="formfield"><label for="enquiry-phone">Phone number <span>*</span></label><input id="enquiry-phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" pattern="[+0-9() -]{7,20}" title="Enter a valid phone number" placeholder="+91 XXXXX XXXXX"></div>
 <div class="formfield full"><label for="enquiry-email">Email address <span>*</span></label><input id="enquiry-email" name="email" type="email" required maxlength="150" autocomplete="email" placeholder="name@example.com"></div>
@@ -30,5 +30,5 @@
  if(btn)btn.addEventListener('click',function(e){e.preventDefault();const next=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(next);try{localStorage.setItem('da-theme',next)}catch(e){}});
 })();
 </script><script id="contact-enquiry-handler">
-function prepareEnquiryEmail(event,form){event.preventDefault();if(!form.reportValidity())return false;const data=new FormData(form);const message=["New website enquiry - Dhanvin Assets","Name: "+data.get("name"),"Phone: "+data.get("phone"),"Email: "+data.get("email"),"Interested in: "+data.get("goal"),"Message: "+(data.get("message")||"Not provided")].join("\n");const whatsappUrl="https://wa.me/919320114510?text="+encodeURIComponent(message);const status=document.getElementById("contact-form-status");status.textContent="WhatsApp is opening with your enquiry. Please review the details and tap Send to share it with our team.";const opened=window.open(whatsappUrl,"_blank","noopener,noreferrer");if(!opened){window.location.href=whatsappUrl;}return false;}
+function prepareEnquiryWhatsApp(event,form){event.preventDefault();if(!form.reportValidity())return false;const data=new FormData(form);const message=["New website enquiry - Dhanvin Assets","Name: "+data.get("name"),"Phone: "+data.get("phone"),"Email: "+data.get("email"),"Interested in: "+data.get("goal"),"Message: "+(data.get("message")||"Not provided")].join("\n");const whatsappUrl="https://wa.me/919320114510?text="+encodeURIComponent(message);const status=document.getElementById("contact-form-status");status.textContent="WhatsApp is opening with your enquiry. Please review the details and tap Send to share it with our team.";const opened=window.open(whatsappUrl,"_blank");if(opened){opened.opener=null;}else{window.location.href=whatsappUrl;}return false;}
 </script></body></html>
