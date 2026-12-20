@@ -425,11 +425,13 @@ export default {async fetch(request,env,ctx){
  const isContactStylesheet=url.pathname==='/css/site-pages.css'||url.pathname==='/css/contact-reference.css';
  // Static CSS bypasses HTMLRewriter, so set cache headers before returning it.
  if(!contentType.includes('text/html')){
-  if(isContactStylesheet){
+  // Keep frequently updated site code fresh in browsers and intermediary caches.
+  // Images, fonts and other static media retain their normal asset caching.
+  if(isContactStylesheet || /\\.(?:css|js)$/i.test(url.pathname)){
    const headers=new Headers(response.headers);
    headers.set('Cache-Control','no-store, no-cache, must-revalidate, max-age=0');
    headers.set('Pragma','no-cache');
-   headers.set('X-Dhanvin-Build','2026-12-07-contact-refresh');
+   headers.set('X-Dhanvin-Build','2026-12-20-site-refresh');
    return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
   }
   return response;
@@ -444,10 +446,10 @@ export default {async fetch(request,env,ctx){
   }})
   .transform(response);
  const headers=new Headers(transformed.headers);
- if(isHomepage||isContact){
-  headers.set('Cache-Control','no-store, no-cache, must-revalidate, max-age=0');
-  headers.set('Pragma','no-cache');
-  headers.set('X-Dhanvin-Build',isContact?'2026-12-07-contact-refresh':'2026-10-09-market-insights-v1');
- }
+ // All HTML pages must revalidate: inner pages were otherwise able to keep old
+ // calculator counts, navigation links and form copy after a successful deploy.
+ headers.set('Cache-Control','no-store, no-cache, must-revalidate, max-age=0');
+ headers.set('Pragma','no-cache');
+ headers.set('X-Dhanvin-Build','2026-12-20-site-refresh');
  return new Response(transformed.body,{status:transformed.status,statusText:transformed.statusText,headers});
 }};
