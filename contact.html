@@ -89,4 +89,54 @@ body.dark main.contact-page .contactbox.contact-form-card .formfield input::plac
 body.dark main.contact-page .contactbox.contact-form-card .formfield textarea::placeholder{
   color:#c5bbd4!important;opacity:1!important;
 }
+
+/* Contact dark-mode override — intentionally scoped to the enquiry card. */
+html[data-theme="dark"] .contact-form-card,
+body.dark .contact-form-card,
+html[data-theme="dark"] .contactbox.contact-form-card,
+body.dark .contactbox.contact-form-card {
+  background: #211a32 !important;
+  background-color: #211a32 !important;
+  color: #f7f4ff !important;
+  border: 1px solid #655779 !important;
+  box-shadow: 0 22px 60px rgba(0,0,0,.48) !important;
+}
+html[data-theme="dark"] .contact-form-card h3,
+body.dark .contact-form-card h3,
+html[data-theme="dark"] .contact-form-card label,
+body.dark .contact-form-card label {
+  color: #f7f4ff !important;
+  -webkit-text-fill-color: #f7f4ff !important;
+}
+html[data-theme="dark"] .contact-form-card p,
+body.dark .contact-form-card p,
+html[data-theme="dark"] .contact-form-card .optional,
+body.dark .contact-form-card .optional {
+  color: #cfc5df !important;
+  -webkit-text-fill-color: #cfc5df !important;
+}
+html[data-theme="dark"] .contact-form-card input,
+html[data-theme="dark"] .contact-form-card select,
+html[data-theme="dark"] .contact-form-card textarea,
+body.dark .contact-form-card input,
+body.dark .contact-form-card select,
+body.dark .contact-form-card textarea {
+  background: #100b1d !important;
+  background-color: #100b1d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #75658d !important;
+}
+html[data-theme="dark"] .contact-form-card input::placeholder,
+html[data-theme="dark"] .contact-form-card textarea::placeholder,
+body.dark .contact-form-card input::placeholder,
+body.dark .contact-form-card textarea::placeholder {
+  color: #c5bbd4 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] .contact-form-card select option,
+body.dark .contact-form-card select option {
+  background: #211a32 !important;
+  color: #ffffff !important;
+}
 </style></body></html>
