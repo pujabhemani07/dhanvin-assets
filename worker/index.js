@@ -414,8 +414,50 @@ async function handleMarket(request,env,ctx){
  }
 }
 
+
+/* ===== Careers application intake =====
+   Resume files are processed in memory and emailed to the recruitment inbox.
+   Configure RESEND_API_KEY and RESEND_FROM as Cloudflare Worker secrets/vars.
+   RESEND_FROM must be a sender/domain verified by Resend. */
+function careersJson(body,status=200){return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});}
+function safeText(value,max=500){return String(value||'').trim().replace(/[\\u0000-\\u001f\\u007f]/g,' ').slice(0,max);}
+function escapeMail(value){return safeText(value,2000).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function bytesToBase64(buffer){const bytes=new Uint8Array(buffer);let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));return btoa(binary);}
+async function handleCareerApplication(request,env){
+ if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{'Allow':'POST, OPTIONS','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}});
+ if(request.method==='GET')return careersJson({ok:true,configured:Boolean(env.RESEND_API_KEY&&env.RESEND_FROM),maxFileSizeMB:5,acceptedFiles:['PDF','DOC','DOCX']});
+ if(request.method!=='POST')return careersJson({ok:false,error:'method_not_allowed'},405);
+ if(!env.RESEND_API_KEY||!env.RESEND_FROM)return careersJson({ok:false,error:'email_not_configured',message:'The application service is not configured yet. Please email your resume to info@dhanvinassets.com.'},503);
+ let form;
+ try{form=await request.formData()}catch(e){return careersJson({ok:false,error:'invalid_form'},400);}
+ // Quiet honeypot for basic bot filtering.
+ if(safeText(form.get('website'),200))return careersJson({ok:true,message:'Application received.'});
+ const role=safeText(form.get('role'),40);
+ const name=safeText(form.get('name'),120),email=safeText(form.get('email'),180),phone=safeText(form.get('phone'),30);
+ const city=safeText(form.get('city'),100),education=safeText(form.get('education'),160),experience=safeText(form.get('experience'),80);
+ const notice=safeText(form.get('noticePeriod'),100),linkedin=safeText(form.get('linkedin'),300),message=safeText(form.get('message'),2500);
+ if(!['Marketing','Sales'].includes(role)||!name||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||!/^[+0-9() .-]{7,25}$/.test(phone)||!city||!education||!experience)return careersJson({ok:false,error:'validation_failed',message:'Please complete all required fields with valid details.'},400);
+ const file=form.get('resume');
+ if(!file||typeof file.arrayBuffer!=='function'||!file.size)return careersJson({ok:false,error:'resume_required',message:'Please attach your resume or CV.'},400);
+ if(file.size>5*1024*1024)return careersJson({ok:false,error:'file_too_large',message:'Resume must be 5 MB or smaller.'},413);
+ const fileName=safeText(file.name,140),ext=(fileName.split('.').pop()||'').toLowerCase();
+ const mimeByExt={pdf:['application/pdf'],doc:['application/msword','application/octet-stream'],docx:['application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/octet-stream']};
+ if(!mimeByExt[ext]||!mimeByExt[ext].includes(file.type||'application/octet-stream'))return careersJson({ok:false,error:'file_type_not_allowed',message:'Please upload a PDF, DOC or DOCX file.'},415);
+ const content=bytesToBase64(await file.arrayBuffer());
+ const rows=[['Role',role],['Applicant',name],['Email',email],['Phone',phone],['City',city],['Education',education],['Experience',experience],['Notice period',notice||'Not provided'],['LinkedIn / Portfolio',linkedin||'Not provided'],['Additional details',message||'Not provided']];
+ const html='<h2>New Careers Application — Dhanvin Assets</h2><table cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-family:Arial,sans-serif">'+rows.map(([k,v])=>'<tr><th align="left" style="border:1px solid #ddd;background:#f5f3fa">'+escapeMail(k)+'</th><td style="border:1px solid #ddd">'+escapeMail(v)+'</td></tr>').join('')+'</table><p>Resume attached: '+escapeMail(fileName)+'</p>';
+ const payload={from:env.RESEND_FROM,to:['info@dhanvinassets.com'],reply_to:email,subject:'Careers Application — '+role+' — '+name,html,attachments:[{filename:fileName,content}]};
+ let sent;
+ try{sent=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)});}
+ catch(e){return careersJson({ok:false,error:'email_provider_unavailable',message:'We could not send your application right now. Please try again later or email info@dhanvinassets.com.'},502);}
+ if(!sent.ok){const detail=await sent.text().catch(()=> '');console.error('Careers email provider error',sent.status,detail.slice(0,500));return careersJson({ok:false,error:'email_delivery_failed',message:'We could not send your application right now. Please try again later or email info@dhanvinassets.com.'},502);}
+ const result=await sent.json().catch(()=>({}));
+ return careersJson({ok:true,message:'Your application has been submitted successfully.',id:result.id||null});
+}
+
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url);
+ if(url.pathname==='/api/careers/apply') return handleCareerApplication(request,env);
  if(url.pathname==='/api/ticker') return handleTicker(request,env,ctx);
  if(url.pathname==='/api/market') return handleMarket(request,env,ctx);
  const response=await env.ASSETS.fetch(request);
