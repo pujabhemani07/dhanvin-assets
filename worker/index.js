@@ -418,13 +418,7 @@ export default {async fetch(request,env,ctx){
  const url=new URL(request.url);
  if(url.pathname==='/api/ticker') return handleTicker(request,env,ctx);
  if(url.pathname==='/api/market') return handleMarket(request,env,ctx);
- // Resolve the clean Contact route explicitly to the maintained contact.html asset.
- // Without this mapping, the production clean-URL resolver can serve an older
- // /contact asset instead of the current contact.html page.
- const assetUrl=new URL(request.url);
- if(assetUrl.pathname==="/contact"||assetUrl.pathname==="/contact/")assetUrl.pathname="/contact.html";
- const assetRequest=assetUrl.href===request.url?request:new Request(assetUrl.toString(),request);
- const response=await env.ASSETS.fetch(assetRequest);
+ const response=await env.ASSETS.fetch(request);
  const contentType=response.headers.get('content-type')||'';
  const isHomepage=url.pathname==='/'||url.pathname==='/index.html';
  const isContact=url.pathname==='/contact.html'||url.pathname==='/contact';
