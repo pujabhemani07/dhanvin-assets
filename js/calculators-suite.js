@@ -56,8 +56,8 @@ function calc(id,v){
  case'retirement':{
   const years=Math.max(0,v.retireAge-v.age),futureExpense=v.expense*Math.pow(1+v.inflation/100,years),annual=futureExpense*12,target=annual*25;
   const m=years*12,rr=v.rate/1200;
-  const saving=m===0?0:(rr===0?target/m:target*rr/(Math.pow(1+rr,m)-1));
-  return {value:money(target),stats:[['Estimated monthly expense at retirement',money(futureExpense)],['Indicative monthly saving',money(saving)]],note:'Uses a 25× projected annual-expense heuristic (equivalent to a 4% initial withdrawal assumption). It does not model a year-by-year retirement drawdown, taxes or changing returns.'};
+  const saving=m===0?null:(rr===0?target/m:target*rr/(Math.pow(1+rr,m)-1));
+  return {value:money(target),stats:[['Estimated monthly expense at retirement',money(futureExpense)],...(saving===null?[]:[['Indicative monthly saving',money(saving)]])],note:saving===null?'You selected retirement at your current age, so there is no accumulation period for a monthly saving estimate. The target shown is the estimated corpus needed now. Uses a 25× projected annual-expense heuristic; actual retirement needs may differ.':'Uses a 25× projected annual-expense heuristic (equivalent to a 4% initial withdrawal assumption). It does not model a year-by-year retirement drawdown, taxes or changing returns.'};
  }
  case'cagr':
   return {value:rateText((Math.pow(v.final/v.initial,1/v.years)-1)*100),stats:[['Starting value',money(v.initial)],['Ending value',money(v.final)]],note:'Annualised compound growth rate over the entered period. It does not describe the path or volatility between the two values.'};
@@ -77,7 +77,7 @@ function validate(d,v){
  if(['fd','compound-interest'].includes(d.id)&&(!Number.isInteger(v.frequency)||v.frequency<1||v.frequency>365))return 'Compounding frequency must be a whole number from 1 to 365.';
  if(['rate','inflation'].some(k=>d.fields.some(f=>f[0]===k))&&[v.rate,v.inflation].some(x=>x!==undefined&&x>1000))return 'Please enter a realistic percentage within the supported limit.';
  if(d.id==='cagr'&&(v.initial<=0||v.final<=0))return 'Starting and ending values must be greater than zero.';
- if(d.id==='retirement'&&(v.age>100||v.retireAge>100||v.retireAge<v.age))return 'Retirement age must be at least your current age and both ages must be 100 or below.';
+ if(d.id==='retirement'&&(v.age<18||v.age>100||v.retireAge>100||v.retireAge<v.age))return 'Enter a current age from 18 to 100 and a retirement age at least as high as your current age.';
  if(d.id==='mutual-fund'&&![1,2].includes(v.mode))return 'Choose SIP or lump-sum calculation.';
  if(d.id==='swp'&&v.corpus<=0)return 'Starting corpus must be greater than zero.';
  return '';
