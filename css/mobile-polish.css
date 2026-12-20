@@ -115,3 +115,29 @@
   .about-hero-actions,.referral-hero-actions{grid-template-columns:1fr!important}
   .founder-photo-frame{width:min(100%,190px)!important}
 }
+
+
+/* Final responsive safety net: prevent child overflow without changing desktop layout. */
+@media(max-width:900px){
+  html,body{max-width:100%;overflow-x:clip}
+  body :is(main,section,header,footer,.container,.wrap,.section-inner,.page-wrap){min-width:0;max-width:100%}
+  body :is(img,video,iframe,svg,canvas){max-width:100%;height:auto}
+  body :is(.card,.service-card,.founder-profile,.referral-card,.calculator-card,.calc-card){min-width:0;max-width:100%;overflow-wrap:anywhere}
+  body :is(.grid,.grid2,.grid3,.grid4,.cards-grid,.services-grid,.calculator-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+  body :is(table){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  body :is(input,select,textarea,button){max-width:100%;min-width:0}
+}
+@media(max-width:600px){
+  body :is(.grid,.grid2,.grid3,.grid4,.cards-grid,.services-grid,.calculator-grid){grid-template-columns:minmax(0,1fr)!important}
+  body :is(.section,.section-inner,.container,.wrap,.page-wrap){padding-left:16px;padding-right:16px}
+  body :is(.hero,.hero-inner,.hero-content,.hero-grid){min-width:0;max-width:100%}
+  body :is(.hero h1,h1){font-size:clamp(30px,8vw,42px);overflow-wrap:anywhere}
+  body :is(.hero p,.section p,.card p){overflow-wrap:anywhere}
+  body :is(.btn,.button,a.button){max-width:100%;white-space:normal}
+  body :is(.form-row,.form-grid){grid-template-columns:minmax(0,1fr)!important}
+  body :is(.footergrid,.footer-grid){grid-template-columns:minmax(0,1fr)!important;gap:22px}
+}
+@media(max-width:380px){
+  body :is(.container,.wrap,.section-inner,.page-wrap){padding-left:12px;padding-right:12px}
+  body :is(.btn,.button){width:100%;justify-content:center}
+}
