@@ -104,7 +104,7 @@ jobs:
             echo "::warning::Calculator category-routing script is not confirmed on the public domain; tracked separately from Contact dark-mode deployment."
           fi
           echo "Checking current Contact page and dark-mode styles..."
-          curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/contact.html" -o /tmp/contact.html
+          curl --location --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/contact.html" -o /tmp/contact.html
           grep -q "contact-enquiry-form" /tmp/contact.html
           grep -q "prepareEnquiryWhatsApp" /tmp/contact.html
           grep -q "wa.me/919320114510?text=" /tmp/contact.html
