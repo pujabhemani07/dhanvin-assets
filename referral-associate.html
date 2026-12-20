@@ -315,7 +315,7 @@ body{margin:0;font-family:Inter,Arial,sans-serif;background:#f8f7fc;color:var(--
 <a class="wa" href="https://wa.me/919320114510" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 <script src="js/ticker.js" defer></script><script>
 (function(){
- const root=document.documentElement,body=document.body,button=document.getElementById('referral-theme-toggle');
+ const root=document.documentElement,body=document.body,button=document.getElementById('theme-toggle');
  let saved='light';try{saved=localStorage.getItem('da-theme')||'light'}catch(e){}
  function applyTheme(mode){
   const dark=mode==='dark';root.setAttribute('data-theme',dark?'dark':'light');body.classList.toggle('dark',dark);
