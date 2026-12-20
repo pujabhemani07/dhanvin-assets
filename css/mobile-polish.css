@@ -1,1 +1,61 @@
-@media(max-width:900px){html,body{max-width:100%;overflow-x:clip}img,svg,video,canvas,iframe{max-width:100%}table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important;min-height:44px}textarea{min-height:100px}button,a.btn,.btn{min-height:44px}small,.stat-label,.kicker,.crumb{font-size:12px}footer.footer a{min-height:40px}body{padding-bottom:env(safe-area-inset-bottom,0px)}}@media(max-width:480px){.container,.wrap{padding-left:16px;padding-right:16px}}
+/* Mobile-first layout safeguards and page-specific responsive polish. */
+:root{--mobile-gutter:clamp(16px,4vw,24px)}
+@media(max-width:900px){
+ html,body{width:100%;max-width:100%;overflow-x:clip}
+ *,*::before,*::after{box-sizing:border-box}
+ img,svg,video,canvas,iframe{max-width:100%;height:auto}
+ main,section,header,footer{min-width:0}
+ .container,.wrap,.section-inner,.content-wrap{width:100%;max-width:100%;padding-left:var(--mobile-gutter);padding-right:var(--mobile-gutter)}
+ .container>.container,.wrap>.wrap{padding-left:0;padding-right:0}
+ .split,.about-grid,.about-content-grid,.service-grid,.services-grid,.benefits-grid,.features-grid,.steps-grid,.journey,.footergrid,.footer-grid,.contact-layout,.contact-grid,.founder,.calc-toolbar{grid-template-columns:minmax(0,1fr)!important}
+ .split,.founder{gap:24px!important}
+ .split h2,.section h2{font-size:clamp(26px,5vw,34px)!important;line-height:1.16}
+ .section,.section-padding{padding-top:52px!important;padding-bottom:52px!important}
+ .hero,.pagehero,.page-hero,.referral-hero{min-height:0!important;padding-top:48px!important;padding-bottom:48px!important}
+ .hero-container{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+ .hero-title{font-size:clamp(32px,8vw,54px)!important;line-height:1.08!important;overflow-wrap:anywhere}
+ .hero-illustration{min-height:0!important}
+ .hero-stats,.stats-grid,.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .card,.service-card,.premium-card,.testimonial-card,.benefit-card,.step-card,.contact-card,.calculator-card{min-width:0;max-width:100%}
+ .table-wrap,table{max-width:100%;overflow-x:auto}
+ table{display:block;width:100%;-webkit-overflow-scrolling:touch}
+ input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{width:100%;max-width:100%;font-size:16px!important;min-height:44px}
+ textarea{min-height:110px}
+ button,a.btn,.btn,.primary,.consult{min-height:44px}
+ .cta-btns,.hero-btns,.button-row{display:flex;flex-wrap:wrap;gap:10px}
+ .cta-btns>* ,.hero-btns>*{max-width:100%}
+ footer.footer .footer-grid,.footergrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px!important}
+ footer.footer .footer-contact-col{padding-left:0!important;border-left:0!important}
+ footer.footer .footer-bottom{margin-top:28px!important}
+ footer.footer .footer-disclaimer{font-size:12px!important;line-height:1.65!important}
+ .founder{padding:26px!important}
+ .founder-photo{margin:0 auto}
+ .calc-toolbar{gap:14px!important}
+ .calc-search{width:100%;max-width:none}
+ .calculator-page .section{padding:42px 0 54px!important}
+ .referral-hero .wrap{padding-left:var(--mobile-gutter);padding-right:var(--mobile-gutter)}
+}
+@media(max-width:600px){
+ :root{--mobile-gutter:16px}
+ .hero-title{font-size:clamp(30px,9vw,42px)!important}
+ .hero-desc,.pagehero p{font-size:14px!important;line-height:1.7!important}
+ .hero-stats,.stats-grid,.stat-grid{grid-template-columns:1fr 1fr!important}
+ .cta-btns,.hero-btns{flex-direction:column;align-items:stretch}
+ .cta-btns>* ,.hero-btns>*{width:100%;justify-content:center}
+ footer.footer .footer-grid,.footergrid{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ footer.footer .footer-container,.footer .container{width:calc(100% - 32px)!important}
+ .footer-bottom,.footer-legal{font-size:11px!important}
+ .founder{padding:20px!important;border-radius:18px!important}
+ .referral-hero{padding:42px 0!important}
+ .referral-hero h1{font-size:clamp(30px,9vw,42px)!important;line-height:1.1!important}
+ .calculator-page .pagehero{padding:48px 0!important}
+ .calc-toolbar h2{font-size:26px!important}
+ .contact-page .contact-form-only,.contact-page .contact-form-card{padding:20px 16px!important}
+ .sticky-cta-btn{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}
+ .whatsapp-float,.wa{right:14px!important;bottom:76px!important}
+}
+@media(max-width:360px){
+ :root{--mobile-gutter:14px}
+ .hero-title{font-size:29px!important}
+ .hero-stats,.stats-grid,.stat-grid{grid-template-columns:1fr!important}
+}
