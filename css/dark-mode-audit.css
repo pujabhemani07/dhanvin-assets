@@ -153,3 +153,53 @@ html[data-theme="dark"] body main.contact-page .contact-bottom-cta h2{
     border-radius:15px!important;
   }
 }
+
+
+/* Page-specific contrast pass: About, Referral and Calculator surfaces. */
+html[data-theme="dark"] body :is(.founder-profile,.about-service-card,.purpose-card,.value-card,
+  .referral-panel,.referral-product,.referral-check,.referral-note,.referral-legal-text,
+  .referral-tier,.referral-step,.referral-visual-card,.referral-product-light,
+  .calc-result-card,.calc-result-panel,.calc-field,.calc-result-stats,.calc-filter,
+  .calc-empty,.calc-disclaimer,.calc-toolbar){
+  background-color:#211a32!important;
+  color:#f7f4ff!important;
+  border-color:#403653!important;
+}
+html[data-theme="dark"] body :is(.founder-profile,.about-service-card,.purpose-card,.value-card,
+  .referral-panel,.referral-product,.referral-check,.referral-note,.referral-legal-text,
+  .referral-tier,.referral-step,.referral-visual-card,.referral-product-light,
+  .calc-result-card,.calc-result-panel,.calc-field,.calc-result-stats,.calc-filter,
+  .calc-empty,.calc-disclaimer,.calc-toolbar) :is(h1,h2,h3,h4,h5,strong,b){
+  color:#f7f4ff!important;
+}
+html[data-theme="dark"] body :is(.founder-profile,.about-service-card,.purpose-card,.value-card,
+  .referral-panel,.referral-product,.referral-check,.referral-note,.referral-legal-text,
+  .referral-tier,.referral-step,.referral-visual-card,.referral-product-light,
+  .calc-result-card,.calc-result-panel,.calc-field,.calc-result-stats,.calc-filter,
+  .calc-empty,.calc-disclaimer,.calc-toolbar) :is(p,li,small,span,.muted,.description){
+  color:#cfc7dd!important;
+}
+html[data-theme="dark"] body .founder-photo-frame{
+  background:#171126!important;border-color:#514465!important;
+}
+html[data-theme="dark"] body .founder-info .kicker,
+html[data-theme="dark"] body .referral-kicker,
+html[data-theme="dark"] body .referral-breadcrumb{
+  color:#d5c9ef!important;
+}
+html[data-theme="dark"] body .calc-result,
+html[data-theme="dark"] body .calc-result-value,
+html[data-theme="dark"] body .calc-result-stats strong,
+html[data-theme="dark"] body output{
+  color:#fff!important;
+}
+html[data-theme="dark"] body .calc-field input,
+html[data-theme="dark"] body .calc-field select,
+html[data-theme="dark"] body .calc-field textarea{
+  background:#100b1d!important;color:#fff!important;border-color:#655779!important;
+}
+html[data-theme="dark"] body .referral-legal-text a,
+html[data-theme="dark"] body .about-service-card a,
+html[data-theme="dark"] body .founder-info a{
+  color:#c9d7ff!important;
+}
