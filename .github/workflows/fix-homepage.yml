@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/fix-homepage.yml"
 
 permissions:
   contents: write
