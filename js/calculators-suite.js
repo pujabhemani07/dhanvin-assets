@@ -80,7 +80,8 @@ function validate(d,v){
 const host=document.getElementById('calculator-suite-root');if(!host)return;
 const categories=['All','Investment','Savings','Retirement'];
 const filters=document.createElement('div');filters.className='calc-filters';filters.setAttribute('aria-label','Filter calculators by category');
-let active='All',query='';
+const requestedCategory=new URLSearchParams(location.search).get('category');
+let active=categories.includes(requestedCategory)?requestedCategory:'All',query='';
 const count=document.createElement('span');count.className='calc-count';
 const grid=document.createElement('div');grid.className='calc-grid';
 const cards=[];
@@ -139,5 +140,5 @@ function render(){
 }
 render();
 const search=document.getElementById('calc-search');if(search)search.addEventListener('input',()=>{query=search.value.trim().toLowerCase();render()});
-if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),120)}
+if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),120)}else if(active!=='All'){setTimeout(()=>host.scrollIntoView({behavior:'smooth',block:'start'}),180)}
 })();
