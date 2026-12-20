@@ -20,10 +20,14 @@ function calc(id,v){
  let future=0,invested=0,note='';
  switch(id){
  case'swp':{
-  let balance=v.corpus,done=0;
-  for(let i=0;i<months;i++){balance=balance*(1+monthlyRate)-v.withdrawal;done++;if(balance<=0){balance=0;break;}}
-  invested=Math.min(v.corpus,v.withdrawal*done);
-  return {value:money(balance),stats:[['Starting corpus',money(v.corpus)],['Total withdrawals',money(v.withdrawal*done)]],note:balance===0?'The projected corpus is exhausted within the selected period. This simplified model applies monthly growth before each month-end withdrawal.':'Estimated remaining corpus after the selected monthly withdrawals. Assumes a constant return and month-end withdrawals.'};
+  let balance=v.corpus,paid=0,done=0;
+  for(let i=0;i<months;i++){
+   balance*=1+monthlyRate;
+   const actualWithdrawal=Math.min(v.withdrawal,balance);
+   balance-=actualWithdrawal;paid+=actualWithdrawal;done++;
+   if(balance<=0.005){balance=0;break;}
+  }
+  return {value:money(balance),stats:[['Starting corpus',money(v.corpus)],['Withdrawals actually funded',money(paid)]],note:balance===0?'The projected corpus is exhausted within the selected period. The final withdrawal is limited to the balance available after that month’s growth.':'Estimated remaining corpus after the selected monthly withdrawals. Assumes a constant return and month-end withdrawals.'};
  }
  case'sip':
  case'rd':
@@ -46,7 +50,7 @@ function calc(id,v){
   future=v.balance;
   for(let y=0;y<v.years;y++)future=(future+v.annual)*(1+v.rate/100);
   invested=v.balance+v.annual*v.years;
-  note='Simplified annual-contribution and annual-compounding illustration. Actual PPF interest is calculated monthly on eligible balances and credited annually; contribution timing and scheme rules affect results.';
+  note='Simplified illustration: each annual contribution is treated as invested at the start of the year and earns the assumed annual rate. Actual PPF interest is calculated monthly on eligible balances and credited annually; contribution timing and scheme rules affect results.';
   break;
  }
  case'retirement':{
@@ -69,6 +73,7 @@ function validate(d,v){
   const x=v[key];if(!Number.isFinite(x)||x<0||x>1e12)return 'Enter valid non-negative values for all fields.';
  }
  if(d.fields.some(f=>f[0]==='years')&&(v.years<=0||v.years>100))return 'The period must be greater than 0 and no more than 100 years.';
+ if(['age','retireAge'].some(k=>d.fields.some(f=>f[0]===k))&&[v.age,v.retireAge].some(x=>x!==undefined&&!Number.isInteger(x)))return 'Age must be entered as a whole number of years.';
  if(['fd','compound-interest'].includes(d.id)&&(!Number.isInteger(v.frequency)||v.frequency<1||v.frequency>365))return 'Compounding frequency must be a whole number from 1 to 365.';
  if(['rate','inflation'].some(k=>d.fields.some(f=>f[0]===k))&&[v.rate,v.inflation].some(x=>x!==undefined&&x>1000))return 'Please enter a realistic percentage within the supported limit.';
  if(d.id==='cagr'&&(v.initial<=0||v.final<=0))return 'Starting and ending values must be greater than zero.';
@@ -113,8 +118,9 @@ defs.forEach((d,i)=>{
  const output=document.createElement('div');output.className='calc-result';output.setAttribute('aria-live','polite');
  form.append(fields,actions,output);
  form.addEventListener('submit',e=>{
-  e.preventDefault();const v=Object.fromEntries(d.fields.map(f=>[f[0],Number(form.elements[f[0]].value)]));
-  const error=validate(d,v);output.classList.add('is-visible');
+  e.preventDefault();const blank=d.fields.some(f=>form.elements[f[0]].value.trim()==='');
+  const v=Object.fromEntries(d.fields.map(f=>[f[0],Number(form.elements[f[0]].value)]));
+  const error=blank?'Complete every field before calculating.':validate(d,v);output.classList.add('is-visible');
   if(error){output.replaceChildren();const msg=document.createElement('span');msg.className='calc-result-note';msg.textContent=error;output.append(msg);return;}
   const res=calc(d.id,v);output.replaceChildren();
   const label=document.createElement('span');label.className='calc-result-label';label.textContent='Illustrative projected result';
