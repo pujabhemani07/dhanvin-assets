@@ -86,4 +86,15 @@ jobs:
             fi
             jq -e --arg section "$section" '(.section == $section) and (.data | type == "object")' "/tmp/market-$section.json" >/dev/null
           done
-          echo "Production ticker and all four configured Market Insights sections passed smoke tests."
+          echo "Checking current homepage and calculator assets..."
+          curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/" -o /tmp/home.html
+          grep -q "Explore all 11 calculators" /tmp/home.html
+          ! grep -q "Education Planner" /tmp/home.html
+          curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/calculators.html" -o /tmp/calculators.html
+          grep -q "11 PRACTICAL TOOLS" /tmp/calculators.html
+          grep -q "calc-search" /tmp/calculators.html
+          curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/js/calculators-suite.js" -o /tmp/calculators-suite.js
+          grep -q "requestedCategory" /tmp/calculators-suite.js
+          curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/contact.html" -o /tmp/contact.html
+          grep -q "wa.me/919320114510?text=" /tmp/contact.html
+          echo "Homepage, 11-calculator page, category-routing script and WhatsApp contact form checks passed."
