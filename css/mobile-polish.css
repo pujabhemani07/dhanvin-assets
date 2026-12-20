@@ -59,3 +59,59 @@
  .hero-title{font-size:29px!important}
  .hero-stats,.stats-grid,.stat-grid{grid-template-columns:1fr!important}
 }
+
+
+/* Cross-page mobile QA pass — December 2026 */
+@media (max-width:900px){
+  .about-hero-layout,.about-intro-grid,.founder-grid,.about-service-grid,
+  .purpose-grid,.value-grid,.grid4,.hero-grid,.referral-tier-grid,
+  .referral-two,.referral-product-grid,.referral-steps{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .about-hero-layout,.about-intro-grid,.founder-grid,.hero-grid,
+  .referral-tier-grid,.referral-two,.referral-product-grid,.referral-steps{
+    gap:22px!important;
+  }
+  .founder-profile{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;text-align:center!important;gap:16px!important}
+  .founder-photo-frame{width:min(100%,260px)!important;margin-inline:auto!important}
+  .founder-info{width:100%!important;min-width:0!important}
+  .referral-visual,.referral-visual-card{max-width:100%!important;min-width:0!important}
+  .referral-product-row{flex-wrap:wrap!important}
+  .referral-product{min-width:0!important;max-width:100%!important}
+  .calc-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important}
+  .calc-search{min-width:0!important}
+  .calculator-page .calc-hero-points{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .calculator-page .calc-hero-points>*{min-width:0!important}
+  .services-listing-page .grid4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .services-listing-page .service-card{min-width:0!important}
+}
+@media(max-width:600px){
+  .about-hero-layout,.about-intro-grid,.founder-grid,.about-service-grid,
+  .purpose-grid,.value-grid,.grid4,.hero-grid,.referral-tier-grid,
+  .referral-two,.referral-product-grid,.referral-steps{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .about-hero-layout,.about-intro-grid,.founder-grid,.about-service-grid,
+  .purpose-grid,.value-grid,.hero-grid,.referral-tier-grid,.referral-two,
+  .referral-product-grid,.referral-steps{gap:18px!important}
+  .founder-profile{padding:20px!important;border-radius:18px!important}
+  .founder-photo-frame{width:min(100%,220px)!important}
+  .referral-hero{padding:38px 0!important}
+  .referral-hero h1{font-size:clamp(30px,9vw,40px)!important}
+  .referral-hero-actions{display:grid!important;grid-template-columns:1fr!important}
+  .referral-hero-actions>*{width:100%!important;justify-content:center!important}
+  .referral-section{padding:42px 0!important}
+  .referral-head{align-items:flex-start!important}
+  .referral-cta{padding:24px 18px!important}
+  .referral-legal-text{font-size:12px!important;line-height:1.7!important;overflow-wrap:anywhere}
+  .services-listing-page .grid4{grid-template-columns:1fr!important}
+  .calculator-page .calc-hero-points{grid-template-columns:1fr 1fr!important}
+  .calculator-page .calc-toolbar h2{font-size:24px!important;line-height:1.2!important}
+  .calculator-page .calc-disclaimer{font-size:12px!important;line-height:1.65!important}
+  .footergrid>*{min-width:0!important}
+}
+@media(max-width:380px){
+  .calculator-page .calc-hero-points{grid-template-columns:1fr!important}
+  .about-hero-actions,.referral-hero-actions{grid-template-columns:1fr!important}
+  .founder-photo-frame{width:min(100%,190px)!important}
+}
