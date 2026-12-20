@@ -1262,3 +1262,79 @@ html[data-theme="dark"] main.contact-page .contact-form-only>.contact-form-card{
 }
 html[data-theme="dark"] main.contact-page .contact-form-only .contact-form-heading h3{color:#f5f1ff!important}
 html[data-theme="dark"] main.contact-page .contact-form-only .contact-form-heading p{color:#bbb4ce!important}
+
+/* CONTACT ENQUIRY FORM — refined Dhanvin palette and service dropdown flow. */
+main.contact-page .contact-form-only>.contact-form-card{
+  background:linear-gradient(145deg,#fff 0%,#fbfaff 100%)!important;
+  border:1px solid #e6e0f0!important;
+  box-shadow:0 20px 54px rgba(49,31,87,.10)!important;
+}
+main.contact-page .contact-form-only .contact-form-heading h3{
+  color:#211638!important;
+  letter-spacing:-.035em!important;
+}
+main.contact-page .contact-form-only .contact-form-heading p{
+  max-width:590px!important;
+  margin-inline:auto!important;
+}
+main.contact-page .contact-form-only .contact-form-grid{
+  max-width:760px!important;
+}
+main.contact-page .contact-form-only .contact-form-grid .formfield label{
+  color:#34264f!important;
+  font-weight:700!important;
+}
+main.contact-page .contact-form-only .contact-form-grid input,
+main.contact-page .contact-form-only .contact-form-grid select,
+main.contact-page .contact-form-only .contact-form-grid textarea{
+  min-height:49px!important;
+  border:1px solid #ded7eb!important;
+  border-radius:11px!important;
+  background:#fff!important;
+  transition:border-color .2s ease,box-shadow .2s ease!important;
+}
+main.contact-page .contact-form-only .contact-form-grid select{
+  color:#302544!important;
+  cursor:pointer!important;
+}
+main.contact-page .contact-form-only .contact-form-grid select:invalid{
+  color:#8a8497!important;
+}
+main.contact-page .contact-form-only .contact-form-grid input:focus,
+main.contact-page .contact-form-only .contact-form-grid select:focus,
+main.contact-page .contact-form-only .contact-form-grid textarea:focus{
+  border-color:#60418f!important;
+  box-shadow:0 0 0 4px rgba(75,46,131,.10)!important;
+  outline:0!important;
+}
+main.contact-page .contact-form-only .contact-submit{
+  max-width:280px!important;
+  min-height:51px!important;
+  border-radius:11px!important;
+  background:linear-gradient(105deg,#4b2e83 0%,#3654a4 100%)!important;
+  box-shadow:0 9px 20px rgba(75,46,131,.19)!important;
+  font-size:14px!important;
+  letter-spacing:.01em!important;
+}
+main.contact-page .contact-form-only .contact-submit:hover{
+  transform:translateY(-1px);
+  box-shadow:0 12px 24px rgba(75,46,131,.24)!important;
+}
+main.contact-page .contact-form-only .contact-form-disclaimer{
+  color:#6f687e!important;
+  max-width:640px!important;
+}
+@media(max-width:760px){
+  main.contact-page .contact-form-only .contact-submit{max-width:none!important}
+}
+html[data-theme="dark"] main.contact-page .contact-form-only>.contact-form-card{
+  background:linear-gradient(145deg,#211832 0%,#1b1529 100%)!important;
+  border-color:#403253!important;
+}
+html[data-theme="dark"] main.contact-page .contact-form-only .contact-form-grid .formfield label{color:#e6def4!important}
+html[data-theme="dark"] main.contact-page .contact-form-only .contact-form-grid input,
+html[data-theme="dark"] main.contact-page .contact-form-only .contact-form-grid select,
+html[data-theme="dark"] main.contact-page .contact-form-only .contact-form-grid textarea{
+  background:#171123!important;border-color:#493b61!important;color:#f5f1ff!important;
+}
+html[data-theme="dark"] main.contact-page .contact-form-only .contact-form-disclaimer{color:#bcb2ce!important}
