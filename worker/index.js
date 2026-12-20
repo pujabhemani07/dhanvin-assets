@@ -420,7 +420,7 @@ async function handleMarket(request,env,ctx){
    Configure RESEND_API_KEY and RESEND_FROM as Cloudflare Worker secrets/vars.
    RESEND_FROM must be a sender/domain verified by Resend. */
 function careersJson(body,status=200){return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});}
-function safeText(value,max=500){return String(value||'').trim().replace(/[\\u0000-\\u001f\\u007f]/g,' ').slice(0,max);}
+function safeText(value,max=500){return String(value||'').trim().replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,max);}
 function escapeMail(value){return safeText(value,2000).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function bytesToBase64(buffer){const bytes=new Uint8Array(buffer);let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));return btoa(binary);}
 async function handleCareerApplication(request,env){
@@ -436,7 +436,7 @@ async function handleCareerApplication(request,env){
  const name=safeText(form.get('name'),120),email=safeText(form.get('email'),180),phone=safeText(form.get('phone'),30);
  const city=safeText(form.get('city'),100),education=safeText(form.get('education'),160),experience=safeText(form.get('experience'),80);
  const notice=safeText(form.get('noticePeriod'),100),linkedin=safeText(form.get('linkedin'),300),message=safeText(form.get('message'),2500);
- if(!['Marketing','Sales'].includes(role)||!name||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||!/^[+0-9() .-]{7,25}$/.test(phone)||!city||!education||!experience)return careersJson({ok:false,error:'validation_failed',message:'Please complete all required fields with valid details.'},400);
+ if(!['Marketing','Sales'].includes(role)||!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!/^[+0-9() .-]{7,25}$/.test(phone)||!city||!education||!experience)return careersJson({ok:false,error:'validation_failed',message:'Please complete all required fields with valid details.'},400);
  const file=form.get('resume');
  if(!file||typeof file.arrayBuffer!=='function'||!file.size)return careersJson({ok:false,error:'resume_required',message:'Please attach your resume or CV.'},400);
  if(file.size>5*1024*1024)return careersJson({ok:false,error:'file_too_large',message:'Resume must be 5 MB or smaller.'},413);
