@@ -1263,3 +1263,40 @@ html[data-theme="dark"] .drawer a{color:#eae4f8}
 @media(min-width:761px) and (max-width:1100px){.site-nav{width:calc(100% - 32px);padding:8px 14px}.site-nav>.brand-logo{flex-basis:155px;width:155px}.site-nav>.navlinks{gap:10px}.site-nav>.navlinks a{font-size:10.5px}.site-nav>.nav-actions .consult{padding:0 14px;font-size:10px}}
 @media(max-width:760px){.site-nav{position:sticky;top:0;width:calc(100% - 24px);min-height:60px;margin:8px auto 0;padding:7px 12px;border-radius:18px;gap:8px}.site-nav>.brand-logo{flex:0 1 170px;width:min(42vw,170px);max-width:170px}.site-nav>.brand-logo img{height:38px}.site-nav>.navlinks{display:none}.site-nav>.nav-actions{margin-left:auto}.site-nav>.nav-actions .consult{display:none}.site-nav>.nav-actions .theme{width:38px;height:38px;flex-basis:38px}.site-nav>.hamb{display:inline-flex}.drawer{display:none}.drawer.open{display:flex}}
 @media(max-width:360px){.site-nav>.brand-logo{flex-basis:132px;width:132px}.site-nav>.brand-logo img{height:34px}}
+
+
+/* About Us reference header: Services and Calculators dropdowns shared site-wide. */
+.site-nav>.navlinks>.nav-dropdown{position:relative;display:inline-flex;align-items:center;height:100%;flex:0 0 auto}
+.site-nav>.navlinks>.nav-dropdown>a{display:inline-flex;align-items:center;gap:6px;padding:8px 0;color:#514d5d;text-decoration:none;font:500 clamp(11px,.85vw,13px)/1.2 Inter,Arial,sans-serif;white-space:nowrap}
+.site-nav>.navlinks>.nav-dropdown>a:hover,.site-nav>.navlinks>.nav-dropdown>a.active{color:#4b2e83;font-weight:700}
+.site-nav>.navlinks>.nav-dropdown>a.active:after{content:"";position:absolute;left:50%;bottom:-5px;width:19px;height:3px;border-radius:4px;background:#4b2e83;transform:translateX(-50%)}
+.site-nav>.navlinks>.nav-dropdown>.nav-dropdown-menu{display:none;position:absolute;top:100%;left:-14px;z-index:1200;min-width:245px;max-height:min(70vh,520px);overflow-y:auto;overscroll-behavior:contain;padding:9px;border:1px solid rgba(75,46,131,.14);border-radius:14px;background:#fff;box-shadow:0 14px 36px rgba(20,12,45,.18)}
+.site-nav>.navlinks>.nav-dropdown:hover>.nav-dropdown-menu,.site-nav>.navlinks>.nav-dropdown:focus-within>.nav-dropdown-menu{display:block}
+.site-nav>.navlinks>.nav-dropdown>.nav-dropdown-menu a{display:block;position:relative;padding:10px 12px;border-radius:8px;color:#30264a;text-decoration:none;font:500 12px/1.35 Inter,Arial,sans-serif;white-space:normal}
+.site-nav>.navlinks>.nav-dropdown>.nav-dropdown-menu a:hover,.site-nav>.navlinks>.nav-dropdown>.nav-dropdown-menu a:focus-visible{background:#f1edfa;color:#4b2e83}
+html[data-theme="dark"] .site-nav>.navlinks>.nav-dropdown>a{color:#d0c9e3}
+html[data-theme="dark"] .site-nav>.navlinks>.nav-dropdown>a:hover,html[data-theme="dark"] .site-nav>.navlinks>.nav-dropdown>a.active{color:#c9b8ff}
+html[data-theme="dark"] .site-nav>.navlinks>.nav-dropdown>a.active:after{background:#c9b8ff}
+html[data-theme="dark"] .site-nav>.navlinks>.nav-dropdown>.nav-dropdown-menu{background:#171027;border-color:#45365f;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+html[data-theme="dark"] .site-nav>.navlinks>.nav-dropdown>.nav-dropdown-menu a{color:#eae4f8}
+html[data-theme="dark"] .site-nav>.navlinks>.nav-dropdown>.nav-dropdown-menu a:hover{background:#2b2045;color:#fff}
+.drawer .drawer-group{border-bottom:1px solid rgba(75,46,131,.14);margin:3px 0}
+.drawer .drawer-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:13px 12px;border-radius:10px;color:#30264a;font-weight:700;cursor:pointer}
+.drawer .drawer-group summary::-webkit-details-marker{display:none}
+.drawer .drawer-group[open] summary{background:#f1edfa;color:#4b2e83}
+.drawer .drawer-group summary i{transition:transform .2s}
+.drawer .drawer-group[open] summary i{transform:rotate(180deg)}
+.drawer .drawer-submenu{padding:0 0 8px 12px}
+.drawer .drawer-submenu a{display:block;padding:10px 12px;color:#5b536c;text-decoration:none;border-radius:8px;font-size:13px}
+.drawer .drawer-submenu a:hover{background:#f1edfa;color:#4b2e83}
+.drawer .drawer-cta{margin-top:14px!important;text-align:center;background:linear-gradient(110deg,#4b2e83,#2448d8)!important;color:#fff!important}
+html[data-theme="dark"] .drawer .drawer-group{border-color:#45365f}
+html[data-theme="dark"] .drawer .drawer-group summary{color:#eae4f8}
+html[data-theme="dark"] .drawer .drawer-group[open] summary{background:#2b2045;color:#c9b8ff}
+html[data-theme="dark"] .drawer .drawer-submenu a{color:#d0c9e3}
+@media(max-width:1100px) and (min-width:761px){
+ .site-nav>.navlinks{gap:clamp(6px,.8vw,10px)}
+ .site-nav>.navlinks a,.site-nav>.navlinks>.nav-dropdown>a{font-size:10px}
+ .site-nav>.brand-logo{flex-basis:150px;width:150px}
+ .site-nav>.nav-actions .consult{padding:0 13px;font-size:10px}
+}
