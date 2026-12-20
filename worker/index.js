@@ -427,7 +427,7 @@ export default {async fetch(request,env,ctx){
  if(!contentType.includes('text/html')){
   // Keep frequently updated site code fresh in browsers and intermediary caches.
   // Images, fonts and other static media retain their normal asset caching.
-  if(isContactStylesheet || /\\.(?:css|js)$/i.test(url.pathname)){
+  if(isContactStylesheet || /\.(?:css|js)$/i.test(url.pathname)){
    const headers=new Headers(response.headers);
    headers.set('Cache-Control','no-store, no-cache, must-revalidate, max-age=0');
    headers.set('Pragma','no-cache');
