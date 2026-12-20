@@ -25,7 +25,17 @@
 (function(){
  const root=document.documentElement,body=document.body,btn=document.querySelector('.site-nav .theme');
  let saved='light';try{saved=localStorage.getItem('da-theme')||'light'}catch(e){}
- function apply(mode){const dark=mode==='dark';root.setAttribute('data-theme',dark?'dark':'light');body.classList.toggle('dark',dark);if(btn){const i=btn.querySelector('i');if(i)i.className=dark?'fa-solid fa-sun':'fa-solid fa-moon';btn.setAttribute('aria-pressed',String(dark));btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');btn.title=dark?'Switch to light mode':'Switch to dark mode'}}
+ function apply(mode){const dark=mode==='dark';root.setAttribute('data-theme',dark?'dark':'light');body.classList.toggle('dark',dark);
+ const card=document.querySelector('main.contact-page .contact-form-card');
+ if(card){
+  const set=(el,prop,value)=>el&&el.style.setProperty(prop,value,'important');
+  set(card,'background',dark?'#211a32':'#ffffff');set(card,'background-color',dark?'#211a32':'#ffffff');set(card,'color',dark?'#f7f4ff':'#18243a');set(card,'border-color',dark?'#655779':'#edf0f6');set(card,'box-shadow',dark?'0 22px 60px rgba(0,0,0,.48)':'0 18px 48px rgba(37,58,99,.16)');
+  card.querySelectorAll('.contact-form-heading h3').forEach(el=>{set(el,'color',dark?'#ffffff':'#17233b');set(el,'-webkit-text-fill-color',dark?'#ffffff':'#17233b')});
+  card.querySelectorAll('.contact-form-heading p,.contact-form-disclaimer').forEach(el=>{set(el,'color',dark?'#d8d0e4':'#7b879a');set(el,'-webkit-text-fill-color',dark?'#d8d0e4':'#7b879a')});
+  card.querySelectorAll('.formfield label').forEach(el=>{set(el,'color',dark?'#f0eafa':'#48566c');set(el,'-webkit-text-fill-color',dark?'#f0eafa':'#48566c')});
+  card.querySelectorAll('input,select,textarea').forEach(el=>{set(el,'background-color',dark?'#100b1d':'#fbfcfe');set(el,'color',dark?'#ffffff':'#26344b');set(el,'border-color',dark?'#75658d':'#e3e8f0');set(el,'-webkit-text-fill-color',dark?'#ffffff':'#26344b')});
+ }
+ if(btn){const i=btn.querySelector('i');if(i)i.className=dark?'fa-solid fa-sun':'fa-solid fa-moon';btn.setAttribute('aria-pressed',String(dark));btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');btn.title=dark?'Switch to light mode':'Switch to dark mode'}}
  apply(saved==='dark'?'dark':'light');
  if(btn)btn.addEventListener('click',function(e){e.preventDefault();const next=root.getAttribute('data-theme')==='dark'?'light':'dark';apply(next);try{localStorage.setItem('da-theme',next)}catch(e){}});
 })();
