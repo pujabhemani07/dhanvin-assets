@@ -45,3 +45,111 @@ html[data-theme="dark"] body .service-page-theme :is(.benefit-card p,.step-card 
 html[data-theme="dark"] body :focus-visible{outline:2px solid #b9caff!important;outline-offset:3px}
 html[data-theme="dark"] body ::selection{background:#69539a;color:#fff}
 @media(prefers-reduced-motion:reduce){html[data-theme="dark"] body *{transition:none!important;animation:none!important}}
+
+
+/* CONTACT PAGE DARK MODE — explicit final override for legacy !important rules. */
+html[data-theme="dark"] body main.contact-page{
+  background:#100b1d!important;
+  color:#f7f4ff!important;
+}
+html[data-theme="dark"] body main.contact-page .contact-section,
+html[data-theme="dark"] body main.contact-page .contact-bottom-cta{
+  background:#100b1d!important;
+}
+html[data-theme="dark"] body main.contact-page .contact-grid-new{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  justify-items:center!important;
+  align-items:center!important;
+  width:100%!important;
+  max-width:1120px!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  padding:48px 28px!important;
+  gap:0!important;
+  border:1px solid #35294b!important;
+  border-radius:24px!important;
+  background:linear-gradient(135deg,#171126 0%,#1b1930 55%,#17243a 100%)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.24)!important;
+}
+html[data-theme="dark"] body main.contact-page .contact-grid-new:before{
+  background:linear-gradient(135deg,#171126 0%,#1b1930 55%,#17243a 100%)!important;
+  opacity:1!important;
+}
+html[data-theme="dark"] body main.contact-page .contact-form-card,
+html[data-theme="dark"] body main.contact-page .contact-form-only>.contact-form-card{
+  width:min(100%,600px)!important;
+  max-width:600px!important;
+  justify-self:center!important;
+  margin:0!important;
+  padding:38px 38px 32px!important;
+  background:#211a32!important;
+  background-color:#211a32!important;
+  color:#f7f4ff!important;
+  border:1px solid #514465!important;
+  border-radius:20px!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.38)!important;
+}
+html[data-theme="dark"] body main.contact-page .contact-form-heading h3{
+  color:#fff!important;
+  opacity:1!important;
+}
+html[data-theme="dark"] body main.contact-page .contact-form-heading p,
+html[data-theme="dark"] body main.contact-page .contact-form-disclaimer{
+  color:#c9c1d8!important;
+  opacity:1!important;
+}
+html[data-theme="dark"] body main.contact-page .formfield label,
+html[data-theme="dark"] body main.contact-page .contact-form-grid label{
+  color:#e7e0f2!important;
+  opacity:1!important;
+}
+html[data-theme="dark"] body main.contact-page .formfield label .optional{
+  color:#b8aecb!important;
+}
+html[data-theme="dark"] body main.contact-page .formfield input,
+html[data-theme="dark"] body main.contact-page .formfield select,
+html[data-theme="dark"] body main.contact-page .formfield textarea{
+  background:#120d20!important;
+  background-color:#120d20!important;
+  color:#fff!important;
+  border:1px solid #594b70!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] body main.contact-page .formfield input::placeholder,
+html[data-theme="dark"] body main.contact-page .formfield textarea::placeholder{
+  color:#aaa0bd!important;
+  opacity:1!important;
+}
+html[data-theme="dark"] body main.contact-page .formfield input:focus,
+html[data-theme="dark"] body main.contact-page .formfield select:focus,
+html[data-theme="dark"] body main.contact-page .formfield textarea:focus{
+  border-color:#a995df!important;
+  box-shadow:0 0 0 3px rgba(169,149,223,.2)!important;
+}
+html[data-theme="dark"] body main.contact-page .formfield select option,
+html[data-theme="dark"] body main.contact-page .formfield select optgroup{
+  background:#211a32!important;
+  color:#f7f4ff!important;
+}
+html[data-theme="dark"] body main.contact-page .contact-submit{
+  background:linear-gradient(100deg,#6546a4,#315bd1)!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+}
+html[data-theme="dark"] body main.contact-page #contact-form-status{
+  color:#c9d7ff!important;
+}
+html[data-theme="dark"] body main.contact-page .contact-bottom-cta h2{
+  color:#f7f4ff!important;
+}
+@media(max-width:600px){
+  html[data-theme="dark"] body main.contact-page .contact-grid-new{
+    padding:22px 14px!important;
+    border-radius:16px!important;
+  }
+  html[data-theme="dark"] body main.contact-page .contact-form-card{
+    padding:27px 20px 23px!important;
+    border-radius:15px!important;
+  }
+}
