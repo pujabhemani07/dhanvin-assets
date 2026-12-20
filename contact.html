@@ -31,4 +31,21 @@
 })();
 </script><script id="contact-enquiry-handler">
 function prepareEnquiryWhatsApp(event,form){event.preventDefault();if(!form.reportValidity())return false;const data=new FormData(form);const message=["New website enquiry - Dhanvin Assets","Name: "+data.get("name"),"Phone: "+data.get("phone"),"Email: "+data.get("email"),"Interested in: "+data.get("goal"),"Message: "+(data.get("message")||"Not provided")].join("\n");const whatsappUrl="https://wa.me/919320114510?text="+encodeURIComponent(message);const status=document.getElementById("contact-form-status");status.textContent="WhatsApp is opening with your enquiry. Please review the details and tap Send to share it with our team.";const opened=window.open(whatsappUrl,"_blank");if(opened){opened.opener=null;}else{window.location.href=whatsappUrl;}return false;}
-</script></body></html>
+</script><style id="contact-dark-mode-final">
+html[data-theme="dark"] body main.contact-page{background:#100b1d!important;color:#f7f4ff!important}
+html[data-theme="dark"] body main.contact-page .contact-section,html[data-theme="dark"] body main.contact-page .contact-bottom-cta{background:#100b1d!important}
+html[data-theme="dark"] body main.contact-page .contact-grid-new{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;align-items:center!important;width:100%!important;max-width:1120px!important;min-height:0!important;margin:0 auto!important;padding:48px 28px!important;gap:0!important;border:1px solid #35294b!important;border-radius:24px!important;background:linear-gradient(135deg,#171126 0%,#1b1930 55%,#17243a 100%)!important;box-shadow:0 24px 70px rgba(0,0,0,.24)!important}
+html[data-theme="dark"] body main.contact-page .contact-grid-new:before{background:linear-gradient(135deg,#171126 0%,#1b1930 55%,#17243a 100%)!important;opacity:1!important}
+html[data-theme="dark"] body main.contact-page .contact-form-card{width:min(100%,600px)!important;max-width:600px!important;justify-self:center!important;align-self:center!important;margin:0!important;padding:38px 38px 32px!important;background:#211a32!important;background-color:#211a32!important;color:#f7f4ff!important;border:1px solid #514465!important;border-radius:20px!important;box-shadow:0 22px 60px rgba(0,0,0,.38)!important;transform:none!important}
+html[data-theme="dark"] body main.contact-page .contact-form-heading h3{color:#fff!important;opacity:1!important}
+html[data-theme="dark"] body main.contact-page .contact-form-heading p,html[data-theme="dark"] body main.contact-page .contact-form-disclaimer{color:#c9c1d8!important;opacity:1!important}
+html[data-theme="dark"] body main.contact-page .formfield label{color:#e7e0f2!important;opacity:1!important}
+html[data-theme="dark"] body main.contact-page .formfield label .optional{color:#b8aecb!important}
+html[data-theme="dark"] body main.contact-page .formfield input,html[data-theme="dark"] body main.contact-page .formfield select,html[data-theme="dark"] body main.contact-page .formfield textarea{background:#120d20!important;background-color:#120d20!important;color:#fff!important;border:1px solid #594b70!important;box-shadow:none!important}
+html[data-theme="dark"] body main.contact-page .formfield input::placeholder,html[data-theme="dark"] body main.contact-page .formfield textarea::placeholder{color:#aaa0bd!important;opacity:1!important}
+html[data-theme="dark"] body main.contact-page .formfield input:focus,html[data-theme="dark"] body main.contact-page .formfield select:focus,html[data-theme="dark"] body main.contact-page .formfield textarea:focus{border-color:#a995df!important;box-shadow:0 0 0 3px rgba(169,149,223,.2)!important}
+html[data-theme="dark"] body main.contact-page .formfield select option,html[data-theme="dark"] body main.contact-page .formfield select optgroup{background:#211a32!important;color:#f7f4ff!important}
+html[data-theme="dark"] body main.contact-page .contact-submit{background:linear-gradient(100deg,#6546a4,#315bd1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.12)!important}
+html[data-theme="dark"] body main.contact-page #contact-form-status{color:#c9d7ff!important}
+@media(max-width:600px){html[data-theme="dark"] body main.contact-page .contact-grid-new{padding:22px 14px!important;border-radius:16px!important}html[data-theme="dark"] body main.contact-page .contact-form-card{padding:27px 20px 23px!important;border-radius:15px!important}}
+</style></body></html>
