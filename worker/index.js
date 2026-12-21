@@ -452,7 +452,27 @@ async function handleCareerApplication(request,env){
  catch(e){return careersJson({ok:false,error:'email_provider_unavailable',message:'We could not send your application right now. Please try again later or email info@dhanvinassets.com.'},502);}
  if(!sent.ok){const detail=await sent.text().catch(()=> '');console.error('Careers email provider error',sent.status,detail.slice(0,500));return careersJson({ok:false,error:'email_delivery_failed',message:'We could not send your application right now. Please try again later or email info@dhanvinassets.com.'},502);}
  const result=await sent.json().catch(()=>({}));
- return careersJson({ok:true,message:'Your application has been submitted successfully.',id:result.id||null});
+
+ // Send a separate acknowledgement to the applicant. A failure here must not
+ // undo a successfully accepted application notification to the recruitment inbox.
+ const acknowledgementHtml='<p>Dear '+escapeMail(name)+',</p>'+
+  '<p>Thank you for your interest in joining Dhanvin Assets Pvt. Ltd.</p>'+
+  '<p>We have successfully received your application and resume. Our recruitment team will review your profile. If your qualifications match our current requirements, we will contact you regarding the next steps.</p>'+
+  '<p>We appreciate your time and interest in being a part of our team.</p>'+
+  '<p>Warm regards,<br><strong>Recruitment Team</strong><br>Dhanvin Assets Pvt. Ltd.<br>info@dhanvinassets.com<br>www.dhanvinassets.com</p>';
+ let acknowledgementSent=false;
+ try{
+  const acknowledgement=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({
+   from:env.RESEND_FROM,
+   to:[email],
+   reply_to:'info@dhanvinassets.com',
+   subject:'Thank You for Applying to Dhanvin Assets',
+   html:acknowledgementHtml
+  })});
+  acknowledgementSent=acknowledgement.ok;
+  if(!acknowledgement.ok){const detail=await acknowledgement.text().catch(()=> '');console.error('Careers applicant acknowledgement error',acknowledgement.status,detail.slice(0,500));}
+ }catch(e){console.error('Careers applicant acknowledgement unavailable',String(e).slice(0,300));}
+ return careersJson({ok:true,message:'Your application has been submitted successfully.',id:result.id||null,acknowledgementSent});
 }
 
 export default {async fetch(request,env,ctx){
