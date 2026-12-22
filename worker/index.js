@@ -447,8 +447,12 @@ async function handleCareerApplication(request,env){
  const rows=[['Role',role],['Applicant',name],['Email',email],['Phone',phone],['City',city],['Education',education],['Experience',experience],['Notice period',notice||'Not provided'],['LinkedIn / Portfolio',linkedin||'Not provided'],['Additional details',message||'Not provided']];
  const html='<h2>New Careers Application — Dhanvin Assets</h2><table cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-family:Arial,sans-serif">'+rows.map(([k,v])=>'<tr><th align="left" style="border:1px solid #ddd;background:#f5f3fa">'+escapeMail(k)+'</th><td style="border:1px solid #ddd">'+escapeMail(v)+'</td></tr>').join('')+'</table><p>Resume attached: '+escapeMail(fileName)+'</p>';
  const payload={from:env.RESEND_FROM,to:['info@dhanvinassets.com'],reply_to:email,subject:'Careers Application — '+role+' — '+name,html,attachments:[{filename:fileName,content}]};
+ // Cloudflare dashboard secrets can accidentally contain pasted whitespace/newlines.
+ // Normalize the token before constructing the Authorization header; never log it.
+ const resendApiKey=String(env.RESEND_API_KEY||'').replace(/\\s+/g,'');
  let sent;
- try{sent=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)});}
+ if(!resendApiKey)return careersJson({ok:false,error:'email_configuration_invalid',diagnostic:{stage:'resend_configuration',message:'RESEND_API_KEY is empty after whitespace normalization.'},message:'We could not send your application right now. Please contact info@dhanvinassets.com.'},503);
+ try{sent=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+resendApiKey,'Content-Type':'application/json'},body:JSON.stringify(payload)});}
  catch(e){console.error('Careers Resend connection error',String(e).slice(0,300));return careersJson({ok:false,error:'email_provider_unavailable',diagnostic:{stage:'resend_connection',message:String(e).slice(0,240)},message:'We could not send your application right now. Please try again later or email info@dhanvinassets.com.'},502);}
  if(!sent.ok){
   const detail=await sent.text().catch(()=> '');
