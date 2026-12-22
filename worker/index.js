@@ -449,7 +449,7 @@ async function handleCareerApplication(request,env){
  const payload={from:env.RESEND_FROM,to:['info@dhanvinassets.com'],reply_to:email,subject:'Careers Application — '+role+' — '+name,html,attachments:[{filename:fileName,content}]};
  // Cloudflare dashboard secrets can accidentally contain pasted whitespace/newlines.
  // Normalize the token before constructing the Authorization header; never log it.
- const resendApiKey=String(env.RESEND_API_KEY||'').replace(/\\s+/g,'');
+ const resendApiKey=String(env.RESEND_API_KEY||'').replace(/\s+/g,'');
  let sent;
  if(!resendApiKey)return careersJson({ok:false,error:'email_configuration_invalid',diagnostic:{stage:'resend_configuration',message:'RESEND_API_KEY is empty after whitespace normalization.'},message:'We could not send your application right now. Please contact info@dhanvinassets.com.'},503);
  try{sent=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+resendApiKey,'Content-Type':'application/json'},body:JSON.stringify(payload)});}
