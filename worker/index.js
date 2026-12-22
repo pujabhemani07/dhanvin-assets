@@ -449,8 +449,14 @@ async function handleCareerApplication(request,env){
  const payload={from:env.RESEND_FROM,to:['info@dhanvinassets.com'],reply_to:email,subject:'Careers Application — '+role+' — '+name,html,attachments:[{filename:fileName,content}]};
  let sent;
  try{sent=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)});}
- catch(e){return careersJson({ok:false,error:'email_provider_unavailable',message:'We could not send your application right now. Please try again later or email info@dhanvinassets.com.'},502);}
- if(!sent.ok){const detail=await sent.text().catch(()=> '');console.error('Careers email provider error',sent.status,detail.slice(0,500));return careersJson({ok:false,error:'email_delivery_failed',message:'We could not send your application right now. Please try again later or email info@dhanvinassets.com.'},502);}
+ catch(e){console.error('Careers Resend connection error',String(e).slice(0,300));return careersJson({ok:false,error:'email_provider_unavailable',diagnostic:{stage:'resend_connection',message:String(e).slice(0,240)},message:'We could not send your application right now. Please try again later or email info@dhanvinassets.com.'},502);}
+ if(!sent.ok){
+  const detail=await sent.text().catch(()=> '');
+  let provider={};try{provider=JSON.parse(detail)}catch(e){}
+  const providerMessage=safeText(provider.message||provider.error||detail,300);
+  console.error('Careers email provider error',JSON.stringify({status:sent.status,code:provider.name||provider.code||null,message:providerMessage}));
+  return careersJson({ok:false,error:'email_delivery_failed',diagnostic:{stage:'resend_rejected',providerStatus:sent.status,providerCode:safeText(provider.name||provider.code||'',100),providerMessage},message:'We could not send your application right now. Please try again later or email info@dhanvinassets.com.'},502);
+ }
  const result=await sent.json().catch(()=>({}));
 
  // Send a separate acknowledgement to the applicant. A failure here must not
