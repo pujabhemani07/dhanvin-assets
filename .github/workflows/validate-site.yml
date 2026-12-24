@@ -63,10 +63,11 @@ jobs:
           const calculatorPage = fs.readFileSync('calculators.html', 'utf8');
           const siteCss = fs.readFileSync('css/style.css', 'utf8');
 
-          const toolIds = [...suite.matchAll(/\\{id:'([^']+)',title:'/g)].map(match => match[1]);
+          const toolIds = [...suite.matchAll(/\{id:'([^']+)',title:'/g)].map(match => match[1]);
           const uniqueToolIds = new Set(toolIds);
 
-          requireMatch(toolIds.length === 11, 'The agreed 11-calculator release is present.');
+          const expectedToolIds = ['swp', 'sip', 'fd', 'rd', 'compound-interest', 'ppf', 'retirement', 'lumpsum', 'cagr', 'mutual-fund', 'elss'];
+          requireMatch(JSON.stringify(toolIds) === JSON.stringify(expectedToolIds), 'The exact agreed 11-calculator release is present in the agreed order.');
           requireMatch(uniqueToolIds.size === toolIds.length, 'Calculator IDs are unique.');
           requireMatch(calculatorPage.includes('id="calc-search"'), 'The calculator search control is present.');
           requireMatch(calculatorPage.includes('js/calculators-suite.js'), 'The calculator suite script is loaded.');
