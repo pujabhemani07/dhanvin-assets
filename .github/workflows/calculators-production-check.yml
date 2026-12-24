@@ -1,0 +1,53 @@
+name: Verify live calculator release
+
+on:
+  push:
+    branches:
+      - qa/calculators-production-verification
+
+permissions:
+  contents: read
+
+jobs:
+  production:
+    name: Check deployed calculator page and JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch production page and calculator bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/calculator-check
+          curl -fsSL --retry 3 --retry-delay 2 -H 'Cache-Control: no-cache' 'https://www.dhanvinassets.com/calculators.html?production-check=20261224' -o /tmp/calculator-check/page.html
+          curl -fsSL --retry 3 --retry-delay 2 -H 'Cache-Control: no-cache' 'https://www.dhanvinassets.com/js/calculators-suite.js?production-check=20261224' -o /tmp/calculator-check/suite.js
+          echo "Production page bytes: $(wc -c < /tmp/calculator-check/page.html)"
+          echo "Production bundle bytes: $(wc -c < /tmp/calculator-check/suite.js)"
+          grep -q '11 PRACTICAL TOOLS' /tmp/calculator-check/page.html
+          grep -q 'id="calculator-suite-root"' /tmp/calculator-check/page.html
+          grep -q 'js/calculators-suite.js' /tmp/calculator-check/page.html
+          echo "PASS: live calculator page and suite bundle are reachable."
+
+      - name: Verify exact calculator set in deployed bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('/tmp/calculator-check/page.html', 'utf8');
+          const js = fs.readFileSync('/tmp/calculator-check/suite.js', 'utf8');
+          const expected = ['swp','sip','fd','rd','compound-interest','ppf','retirement','lumpsum','cagr','mutual-fund','elss'];
+          const actual = [...js.matchAll(/\{id:'([^']+)',title:'/g)].map(m => m[1]);
+          const checks = [
+            [JSON.stringify(actual) === JSON.stringify(expected), 'Live JavaScript contains exactly the approved 11 calculators in order.'],
+            [new Set(actual).size === actual.length, 'Live calculator IDs are unique.'],
+            [html.includes('11 PRACTICAL TOOLS'), 'Live HTML identifies the 11-tool release.'],
+            [html.includes('id="calculator-suite-root"'), 'Live HTML contains the calculator mount point.'],
+            [html.includes('js/calculators-suite.js'), 'Live HTML loads the calculator suite bundle.'],
+            [js.includes("const cards=[]") && js.includes("card.id=d.id"), 'Live JavaScript builds calculator cards from the approved definitions.'],
+            [js.includes("count.textContent=shown+' of '+defs.length+' calculators'"), 'Live JavaScript renders the calculator count.'],
+            [!/(EPF Calculator|Future Value Calculator|Gratuity Calculator|Sukanya Samriddhi Yojana Calculator|Inflation Calculator|NPS Calculator|Option Value Calculator|EMI Calculator|FIRE Calculator)/i.test(js), 'Live JavaScript contains none of the retired calculator labels.']
+          ];
+          for (const [ok, message] of checks) console.log((ok ? 'PASS: ' : 'FAIL: ') + message);
+          if (checks.some(([ok]) => !ok)) process.exit(1);
+          console.log('LIVE CALCULATOR RELEASE VERIFIED: ' + actual.join(', '));
+          NODE
