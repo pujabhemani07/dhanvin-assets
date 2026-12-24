@@ -113,7 +113,7 @@ defs.forEach((d,i)=>{
  });
  const actions=document.createElement('div');actions.className='calc-actions';
  const submit=document.createElement('button');submit.type='submit';submit.className='calc-submit';submit.innerHTML='Calculate estimate <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
- const reset=document.createElement('button');reset.type='reset';reset.className='calc-reset';reset.textContent='Reset';
+ const reset=document.createElement('button');reset.type='button';reset.className='calc-reset';reset.textContent='Reset';
  actions.append(submit,reset);
  const output=document.createElement('div');output.className='calc-result';output.setAttribute('aria-live','polite');
  form.append(fields,actions,output);
@@ -130,7 +130,7 @@ defs.forEach((d,i)=>{
   const note=document.createElement('small');note.className='calc-result-note';note.textContent=res.note;
   output.append(label,value,stats,note);
  });
- form.addEventListener('reset',()=>{output.classList.remove('is-visible');output.replaceChildren()});
+ reset.addEventListener('click',()=>{d.fields.forEach(f=>{const input=form.elements[f[0]];if(input)input.value=String(f[2]);});output.classList.remove('is-visible');output.replaceChildren()});
  card.append(head,form);grid.append(card);cards.push(card);
 });
 categories.forEach(cat=>{
