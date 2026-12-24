@@ -1,0 +1,103 @@
+name: Validate Dhanvin Assets source
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "css/**"
+      - "js/**"
+      - ".github/workflows/**"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "css/**"
+      - "js/**"
+      - ".github/workflows/validate-site.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dhanvin-source-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Source, navigation and homepage requirements
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check syntax of every shared JavaScript file
+        shell: bash
+        run: |
+          set -euo pipefail
+          find js -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+
+      - name: Validate GitHub Actions workflow YAML
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby -e 'require "yaml"; Dir.glob(".github/workflows/*.yml").each { |file| YAML.parse_file(file); puts "Valid YAML: #{file}" }'
+
+      - name: Validate agreed website requirements
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          function requireMatch(condition, message) {
+            if (!condition) {
+              console.error('VALIDATION FAILED: ' + message);
+              process.exitCode = 1;
+            } else {
+              console.log('PASS: ' + message);
+            }
+          }
+
+          const homepage = fs.readFileSync('index.html', 'utf8');
+          const premium = fs.readFileSync('js/premium.js', 'utf8');
+          const suite = fs.readFileSync('js/calculators-suite.js', 'utf8');
+          const calculatorPage = fs.readFileSync('calculators.html', 'utf8');
+          const siteCss = fs.readFileSync('css/style.css', 'utf8');
+
+          const toolIds = [...suite.matchAll(/\{id:'([^']+)',title:'/g)].map(match => match[1]);
+          const uniqueToolIds = new Set(toolIds);
+
+          const expectedToolIds = ['swp', 'sip', 'fd', 'rd', 'compound-interest', 'ppf', 'retirement', 'lumpsum', 'cagr', 'mutual-fund', 'elss'];
+          requireMatch(JSON.stringify(toolIds) === JSON.stringify(expectedToolIds), 'The exact agreed 11-calculator release is present in the agreed order.');
+          requireMatch(uniqueToolIds.size === toolIds.length, 'Calculator IDs are unique.');
+          requireMatch(calculatorPage.includes('id="calc-search"'), 'The calculator search control is present.');
+          requireMatch(calculatorPage.includes('js/calculators-suite.js'), 'The calculator suite script is loaded.');
+          requireMatch(suite.includes("new URLSearchParams(location.search).get('category')"), 'Homepage calculator category shortcuts are supported.');
+
+          for (const id of toolIds) {
+            requireMatch(homepage.includes('calculators.html#' + id), 'Homepage navigation points to calculator #' + id + '.');
+          }
+          const homepageCalculatorIds = [...homepage.matchAll(/href=["']calculators\.html#([^"']+)["']/g)].map(match => match[1]);
+          requireMatch(JSON.stringify(homepageCalculatorIds) === JSON.stringify(expectedToolIds), 'Homepage calculator shortcuts contain exactly the approved 11 links, with no retired IDs.');
+
+          const retiredTools = ['EPF Calculator', 'Future Value Calculator', 'Gratuity Calculator', 'Sukanya Samriddhi Yojana Calculator', 'Inflation Calculator', 'NPS Calculator', 'Option Value Calculator', 'EMI Calculator', 'FIRE Calculator'];
+          for (const retired of retiredTools) {
+            requireMatch(!homepage.toLowerCase().includes(retired.toLowerCase()), 'Homepage does not advertise removed tool: ' + retired + '.');
+            requireMatch(!calculatorPage.toLowerCase().includes(retired.toLowerCase()), 'Calculator page does not advertise removed tool: ' + retired + '.');
+          }
+
+          const labelledHomepageCursor = /data-cursor=["'](?:view|explore)["']/i.test(homepage);
+          requireMatch(!labelledHomepageCursor, 'The homepage does not opt into labelled View/Explore cursors.');
+          requireMatch(premium.includes('if (isHomepage) { setState(null); return; }'), 'The homepage keeps the compact orbit cursor without card labels.');
+          requireMatch((homepage.match(/class="service-card/g) || []).length === 13, 'All 13 homepage service cards remain present.');
+
+          requireMatch(siteCss.includes('grid-template-columns:repeat(20,minmax(0,1fr))!important'), 'The approved 5 / 4 / 4 desktop service-grid layout remains present.');
+          requireMatch(siteCss.includes('#services .service-card:nth-child(n+6){grid-column:span 5}'), 'Service-card rows retain the approved 5 / 4 / 4 placement.');
+
+          if (process.exitCode) process.exit(process.exitCode);
+          NODE

@@ -1,5 +1,5 @@
 /* DHANVIN ASSETS — PREMIUM INTERACTIONS
-   Custom cursor (₹ coin + spark trail), card tilt/glare, magnetic buttons,
+   Custom cursor (compact purple dot + cyan/blue orbit ring), card tilt/glare, magnetic buttons,
    hero parallax and scroll-reveal. Brand colours only.
    Everything is progressive: touch devices and reduced-motion users get
    the normal site with no custom cursor and no motion effects. */
@@ -18,15 +18,15 @@
   function mk(tag, cls, parent) { var e = d.createElement(tag); e.className = cls; e.setAttribute('aria-hidden', 'true'); (parent || d.body).appendChild(e); return e; }
 
   /* ================= CUSTOM CURSOR =================
-     Spinning gradient ring + comet tail + ₹ coins / rising arrows /
-     sparkles. Brand blue, teal and purple only. */
+     Compact orbit ring with a purple centre dot. Lightweight, with no
+     canvas or per-frame particle rendering. Brand blue, teal and purple only. */
   function initCursor() {
     if (!fine || reduce) return;
     var dot = mk('div', 'pf-cursor-dot');
     var ring = mk('div', 'pf-cursor-ring');
     var label = d.createElement('span'); ring.appendChild(label);
     // Lightweight cursor: no full-screen canvas or per-frame particle rendering.
-    var cv = null, ctx = null;
+    var isHomepage = w.location.pathname === '/' || /^\/index\.html?$/i.test(w.location.pathname);
 
     var mx = -100, my = -100, live = false;
     function moveCursor(x, y) {
@@ -54,7 +54,7 @@
     var LINK = 'a[href],button,[role="button"],summary,label[for],.btn,.consult,.primary,.secondary,input[type="range"],input[type="submit"],input[type="button"],.nav-dropdown>a';
     var CARD = '.service-card,.premium-card,.referral-tier,.insight,.benefit-card';
     var FIELD = 'input:not([type=range]):not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable="true"]';
-    var states = ['pf-state-link', 'pf-state-card', 'pf-state-text'];
+    var states = ['pf-state-link', 'pf-state-card', 'pf-state-text', 'pf-state-why', 'pf-state-focus-zone'];
     function setState(s, txt) {
       states.forEach(function (c) { root.classList.toggle(c, c === s); });
       label.textContent = txt || '';
@@ -63,6 +63,9 @@
       var t = e.target; if (!t || !t.closest) return;
       if (t.closest(FIELD)) { root.classList.add('pf-cursor-hide'); setState(null); return; }
       root.classList.remove('pf-cursor-hide');
+      // Homepage requirement: keep one consistent orbit cursor across every section.
+      // Never switch to the labelled View/Explore treatment on the homepage.
+      if (isHomepage) { setState(null); return; }
       // Compact halo cursor on the opening hero/page intro and closing disclaimer area site-wide.
       if (t.closest('.hero, .pagehero, .page-hero, .footer-disclaimer, .disclaimer-section, .disclaimer, .footer-bottom')) {
         setState('pf-state-focus-zone'); return;
