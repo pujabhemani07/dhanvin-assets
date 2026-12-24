@@ -1,0 +1,73 @@
+name: Careers live email QA
+
+on:
+  push:
+    branches: [qa/careers-live-email-test]
+    paths:
+      - ".github/workflows/careers-live-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  careers-live-email-test:
+    name: Submit controlled Marketing and Sales QA applications
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify live Careers pages and email configuration
+        run: |
+          node <<'NODE'
+          const base = 'https://www.dhanvinassets.com';
+          const applicantEmail = 'pujabhemani@gmail.com';
+
+          async function checkPage(path, markers) {
+            const response = await fetch(base + path, { redirect: 'follow' });
+            if (!response.ok) throw new Error(path + ' returned HTTP ' + response.status);
+            const html = await response.text();
+            for (const marker of markers) {
+              if (!html.includes(marker)) throw new Error(path + ' missing expected marker: ' + marker);
+            }
+            console.log('PASS live page:', path, response.status);
+          }
+
+          async function submit(role) {
+            const form = new FormData();
+            form.set('role', role);
+            form.set('name', 'QA TEST — ' + role + ' — NOT A REAL CANDIDATE');
+            form.set('email', applicantEmail);
+            form.set('phone', '+91 9000000001');
+            form.set('city', 'Mumbai — QA Test');
+            form.set('education', 'QA test submission');
+            form.set('experience', 'Fresher');
+            form.set('noticePeriod', 'Immediate');
+            form.set('message', 'AUTOMATED WEBSITE QA TEST ONLY. This is not a real job application. Please disregard for recruitment.');
+            form.set('consent', 'on');
+            const pdf = '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 144]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length 48>>stream\nBT /F1 12 Tf 20 90 Td (DHANVIN CAREERS QA TEST ONLY) Tj ET\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF';
+            form.set('resume', new Blob([pdf], { type: 'application/pdf' }), 'Dhanvin-Careers-QA-Test.pdf');
+            const response = await fetch(base + '/api/careers/apply', { method: 'POST', body: form });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || !result.ok) {
+              throw new Error(role + ' application failed (HTTP ' + response.status + '): ' + JSON.stringify(result));
+            }
+            if (result.acknowledgementSent !== true) {
+              throw new Error(role + ' recruitment email was accepted but acknowledgement was not confirmed: ' + JSON.stringify(result));
+            }
+            console.log('PASS ' + role + ' application accepted; acknowledgement accepted by Resend; recruitment email ID:', result.id || 'not returned');
+          }
+
+          await checkPage('/careers.html', ['Careers']);
+          await checkPage('/apply-marketing.html', ['Apply for Marketing', 'name="role" value="Marketing"']);
+          await checkPage('/apply-sales.html', ['Apply for Sales', 'name="role" value="Sales"']);
+
+          const health = await fetch(base + '/api/careers/apply');
+          const config = await health.json().catch(() => ({}));
+          if (!health.ok || config.ok !== true || config.configured !== true) {
+            throw new Error('Careers email service is not configured/healthy: ' + JSON.stringify(config));
+          }
+          console.log('PASS live application endpoint configured; accepted file types:', (config.acceptedFiles || []).join(', '));
+
+          await submit('Marketing');
+          await submit('Sales');
+          console.log('PASS both controlled QA submissions completed for ' + applicantEmail);
+          NODE
