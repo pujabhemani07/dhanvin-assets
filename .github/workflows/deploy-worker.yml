@@ -102,11 +102,22 @@ jobs:
           done
           echo "Checking homepage and calculator route availability..."
           curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/" -o /tmp/home.html
-          if grep -q "Explore all 11 calculators" /tmp/home.html && ! grep -q "Education Planner" /tmp/home.html; then
-            echo "Homepage calculator summary matches the current 11-tool release."
-          else
-            echo "::warning::Homepage content is reachable but its calculator summary differs from the current 11-tool source. This is tracked as a separate content/cache consistency issue and will not block Contact verification."
+          grep -Fq "Explore all 11 calculators" /tmp/home.html || { echo "::error::Production homepage does not advertise the approved 11-tool calculator release."; exit 1; }
+          if grep -Eiq 'Explore all 20 calculators|EPF Calculator|Future Value Calculator|Gratuity Calculator|Sukanya Samriddhi Yojana Calculator|Inflation Calculator|NPS Calculator|Option Value Calculator|EMI Calculator|FIRE Calculator' /tmp/home.html; then
+            echo "::error::Production homepage still advertises superseded 20-tool calculators."
+            exit 1
           fi
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('/tmp/home.html', 'utf8');
+          const expected = ['swp', 'sip', 'fd', 'rd', 'compound-interest', 'ppf', 'retirement', 'lumpsum', 'cagr', 'mutual-fund', 'elss'];
+          const actual = [...html.matchAll(/href=["']calculators\\.html#([^"']+)["']/g)].map(match => match[1]);
+          if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+            console.error('Production homepage calculator shortcuts do not match the approved 11 IDs:', actual);
+            process.exit(1);
+          }
+          console.log('Production homepage links exactly the approved 11 calculator IDs.');
+          NODE
           echo "Checking production calculator release matches the approved 11-tool source..."
           curl --location --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/calculators.html" -o /tmp/calculators.html
           grep -Fq '11 PRACTICAL TOOLS' /tmp/calculators.html || { echo "::error::Production calculator page does not identify the approved 11-tool release."; exit 1; }
