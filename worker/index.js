@@ -427,7 +427,6 @@ async function handleCareerApplication(request,env){
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{'Allow':'POST, OPTIONS','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}});
  if(request.method==='GET')return careersJson({ok:true,configured:Boolean(env.RESEND_API_KEY&&env.RESEND_FROM),maxFileSizeMB:5,acceptedFiles:['PDF','DOC','DOCX']});
  if(request.method!=='POST')return careersJson({ok:false,error:'method_not_allowed'},405);
- if(!env.RESEND_API_KEY||!env.RESEND_FROM)return careersJson({ok:false,error:'email_not_configured',message:'The application service is not configured yet. Please email your resume to info@dhanvinassets.com.'},503);
  let form;
  try{form=await request.formData()}catch(e){return careersJson({ok:false,error:'invalid_form'},400);}
  // Quiet honeypot for basic bot filtering.
@@ -437,12 +436,14 @@ async function handleCareerApplication(request,env){
  const city=safeText(form.get('city'),100),education=safeText(form.get('education'),160),experience=safeText(form.get('experience'),80);
  const notice=safeText(form.get('noticePeriod'),100),linkedin=safeText(form.get('linkedin'),300),message=safeText(form.get('message'),2500);
  if(!['Marketing','Sales'].includes(role)||!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!/^[+0-9() .-]{7,25}$/.test(phone)||!city||!education||!experience)return careersJson({ok:false,error:'validation_failed',message:'Please complete all required fields with valid details.'},400);
+ if(form.get('consent')!=='on')return careersJson({ok:false,error:'consent_required',message:'Please confirm the application consent before submitting.'},400);
  const file=form.get('resume');
  if(!file||typeof file.arrayBuffer!=='function'||!file.size)return careersJson({ok:false,error:'resume_required',message:'Please attach your resume or CV.'},400);
  if(file.size>5*1024*1024)return careersJson({ok:false,error:'file_too_large',message:'Resume must be 5 MB or smaller.'},413);
  const fileName=safeText(file.name,140),ext=(fileName.split('.').pop()||'').toLowerCase();
  const mimeByExt={pdf:['application/pdf'],doc:['application/msword','application/octet-stream'],docx:['application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/octet-stream']};
  if(!mimeByExt[ext]||!mimeByExt[ext].includes(file.type||'application/octet-stream'))return careersJson({ok:false,error:'file_type_not_allowed',message:'Please upload a PDF, DOC or DOCX file.'},415);
+ if(!env.RESEND_API_KEY||!env.RESEND_FROM)return careersJson({ok:false,error:'email_not_configured',message:'The application service is not configured yet. Please email your resume to info@dhanvinassets.com.'},503);
  const content=bytesToBase64(await file.arrayBuffer());
  const rows=[['Role',role],['Applicant',name],['Email',email],['Phone',phone],['City',city],['Education',education],['Experience',experience],['Notice period',notice||'Not provided'],['LinkedIn / Portfolio',linkedin||'Not provided'],['Additional details',message||'Not provided']];
  const html='<h2>New Careers Application — Dhanvin Assets</h2><table cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-family:Arial,sans-serif">'+rows.map(([k,v])=>'<tr><th align="left" style="border:1px solid #ddd;background:#f5f3fa">'+escapeMail(k)+'</th><td style="border:1px solid #ddd">'+escapeMail(v)+'</td></tr>').join('')+'</table><p>Resume attached: '+escapeMail(fileName)+'</p>';
