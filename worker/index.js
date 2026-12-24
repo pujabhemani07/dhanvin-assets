@@ -472,7 +472,7 @@ async function handleCareerApplication(request,env){
   '<p>Warm regards,<br><strong>Recruitment Team</strong><br>Dhanvin Assets Pvt. Ltd.<br>info@dhanvinassets.com<br>www.dhanvinassets.com</p>';
  let acknowledgementSent=false;
  try{
-  const acknowledgement=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({
+  const acknowledgement=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Authorization':'Bearer '+resendApiKey,'Content-Type':'application/json'},body:JSON.stringify({
    from:env.RESEND_FROM,
    to:[email],
    reply_to:'info@dhanvinassets.com',
