@@ -31,6 +31,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate JavaScript syntax and homepage cursor contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checking every shared JavaScript file for syntax errors..."
+          find js -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+          echo "Checking the homepage does not opt into labelled View/Explore cursor states..."
+          if grep -Eiq 'data-cursor=["\\x27](view|explore)["\\x27]' index.html; then
+            echo "::error::The homepage must use the compact orbit cursor without View/Explore labels."
+            exit 1
+          fi
+          grep -Fq "if (isHomepage) { setState(null); return; }" js/premium.js
+          echo "JavaScript syntax and homepage cursor requirements passed."
+
       - name: Check Cloudflare deployment credentials
         id: credentials
         shell: bash
