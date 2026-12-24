@@ -100,4 +100,21 @@ jobs:
           requireMatch(siteCss.includes('#services .service-card:nth-child(n+6){grid-column:span 5}'), 'Service-card rows retain the approved 5 / 4 / 4 placement.');
 
           if (process.exitCode) process.exit(process.exitCode);
+
+          const careersPages = ['index.html','about.html','services.html','referral-associate.html','calculators.html','contact.html','careers.html','apply-marketing.html','apply-sales.html'];
+          for (const page of careersPages) {
+            const html = fs.readFileSync(page, 'utf8');
+            requireMatch(html.includes('class="careers-link" href="careers.html"'), page + ' has the Careers shortcut in the shared desktop header.');
+          }
+          for (const page of ['apply-marketing.html','apply-sales.html']) {
+            const html = fs.readFileSync(page, 'utf8');
+            requireMatch(html.includes('id="career-application-form"') && html.includes('name="resume"'), page + ' contains the application form and resume upload.');
+            requireMatch(html.includes("fetch('/api/careers/apply'"), page + ' submits to the Careers API.');
+          }
+          const marketingForm = fs.readFileSync('apply-marketing.html', 'utf8');
+          const salesForm = fs.readFileSync('apply-sales.html', 'utf8');
+          requireMatch(marketingForm.includes('name="role" value="Marketing"'), 'Marketing application is assigned to Marketing.');
+          requireMatch(salesForm.includes('name="role" value="Sales"'), 'Sales application is assigned to Sales.');
+          const careerWorker = fs.readFileSync('worker/index.js', 'utf8');
+          requireMatch(careerWorker.includes("form.get('consent')!=='on'"), 'Careers API enforces applicant consent on the server.');
           NODE
