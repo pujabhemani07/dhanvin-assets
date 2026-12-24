@@ -1,0 +1,79 @@
+name: Calculators browser QA
+
+on:
+  push:
+    branches:
+      - qa/calculators-browser-qa
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Desktop and mobile calculator interaction tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install browser test dependencies
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test live calculators on desktop and mobile
+        shell: bash
+        run: |
+          node <<'NODE'
+          const { chromium, devices } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const errors = [];
+            async function runProfile(name, contextOptions) {
+              const context = await browser.newContext(contextOptions);
+              const page = await context.newPage();
+              page.on('pageerror', e => errors.push(name + ' pageerror: ' + e.message));
+              const response = await page.goto('https://www.dhanvinassets.com/calculators.html?production-browser-qa=20261224', {waitUntil:'networkidle'});
+              assert(response && response.ok(), name + ': calculator page should return HTTP 200');
+              await page.waitForSelector('#calculator-suite-root .calc-card');
+              const cards = page.locator('#calculator-suite-root .calc-card');
+              assert.equal(await cards.count(), 11, name + ': exactly 11 calculator cards render');
+              assert.equal(await page.locator('.calc-count').innerText(), '11 of 11 calculators');
+              const expected = ['swp','sip','fd','rd','compound-interest','ppf','retirement','lumpsum','cagr','mutual-fund','elss'];
+              assert.deepEqual(await cards.evaluateAll(nodes => nodes.map(n=>n.id)), expected);
+              await page.locator('#calc-search').fill('retirement');
+              assert.equal(await page.locator('.calc-card:visible').count(), 1, name + ': search filters to one card');
+              await page.locator('#calc-search').fill('');
+              await page.getByRole('button',{name:'Savings',exact:true}).click();
+              assert.equal(await page.locator('.calc-card:visible').count(), 4, name + ': Savings filter shows four tools');
+              await page.getByRole('button',{name:'All',exact:true}).click();
+              for (const id of expected) {
+                const card = page.locator('#'+id);
+                await card.locator('button.calc-submit').click();
+                const result = card.locator('.calc-result');
+                await result.waitFor({state:'visible'});
+                const value = await result.locator('.calc-result-value').innerText();
+                assert.ok(value.trim().length > 0, name + ': '+id+' returns a result');
+                assert.ok(!(await result.innerText()).includes('Complete every field'), name + ': '+id+' default inputs valid');
+                await card.locator('button.calc-reset').click();
+                assert.equal(await result.isVisible(), false, name + ': '+id+' reset hides result');
+              }
+              const cagr = page.locator('#cagr');
+              await cagr.locator('input[name="initial"]').fill('0');
+              await cagr.locator('button.calc-submit').click();
+              assert.match(await cagr.locator('.calc-result').innerText(), /greater than zero/i);
+              const mf = page.locator('#mutual-fund');
+              await mf.locator('select[name="mode"]').selectOption('2');
+              await mf.locator('button.calc-submit').click();
+              assert.match(await mf.locator('.calc-result').innerText(), /Lump-sum illustration/i);
+              console.log('PASS '+name+': 11 cards, filters, search, all 11 calculations, reset, validation and MF lump-sum mode.');
+              await context.close();
+            }
+            await runProfile('Desktop', {viewport:{width:1440,height:1000}});
+            await runProfile('Mobile', {...devices['iPhone 13']});
+            await browser.close();
+            if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
