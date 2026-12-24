@@ -71,7 +71,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
 
-      - name: Smoke test production ticker and Market Insights API
+      - name: Smoke test production ticker and active website pages
         shell: bash
         run: |
           set -euo pipefail
