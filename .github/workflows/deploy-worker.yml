@@ -163,3 +163,40 @@ jobs:
           grep -Fq '@media(max-width:640px)' /tmp/site-pages.css
           grep -Fq '@media(max-width:390px)' /tmp/site-pages.css
           echo "About Us founder assets return HTTP 200 and matching circular/responsive frame rules are served."
+          echo "Checking Careers navigation, application pages and safe API validations..."
+          for page in index.html about.html services.html referral-associate.html calculators.html contact.html careers.html apply-marketing.html apply-sales.html; do
+            curl --location --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/$page" -o "/tmp/careers-check-$page"
+            grep -Fq 'class="careers-link" href="careers.html"' "/tmp/careers-check-$page" || { echo "::error::Careers desktop header link missing on $page."; exit 1; }
+          done
+          for page in careers.html apply-marketing.html apply-sales.html; do
+            grep -Fq 'href="careers.html"' "/tmp/careers-check-$page" || { echo "::error::Careers page navigation missing on $page."; exit 1; }
+          done
+          grep -Fq 'href="apply-marketing.html"' /tmp/careers-check-careers.html
+          grep -Fq 'href="apply-sales.html"' /tmp/careers-check-careers.html
+          grep -Fq 'name="role" value="Marketing"' /tmp/careers-check-apply-marketing.html
+          grep -Fq 'name="role" value="Sales"' /tmp/careers-check-apply-sales.html
+          grep -Fq 'name="resume"' /tmp/careers-check-apply-marketing.html
+          grep -Fq 'name="resume"' /tmp/careers-check-apply-sales.html
+          grep -Fq 'careers-header-link-style' /tmp/careers-check-index.html && { echo "::error::Careers link still uses duplicated inline styling on the homepage."; exit 1; } || true
+          curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/css/brand.css?v=20261224-careers-header-01" -o /tmp/brand-careers.css
+          grep -Fq '.site-nav>.nav-actions .careers-link{' /tmp/brand-careers.css
+          careers_api_code=$(curl --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -o /tmp/careers-api.json -w "%{http_code}" "$BASE_URL/api/careers/apply")
+          [[ "$careers_api_code" == "200" ]] || { echo "::error::Careers API health endpoint returned HTTP $careers_api_code."; cat /tmp/careers-api.json; exit 1; }
+          jq -e '(.ok == true) and (.configured | type == "boolean") and (.maxFileSizeMB == 5) and (.acceptedFiles == ["PDF","DOC","DOCX"])' /tmp/careers-api.json >/dev/null
+          invalid_role_code=$(curl --silent --show-error --max-time 20 -X POST -F 'role=invalid' -o /tmp/careers-invalid-role.json -w "%{http_code}" "$BASE_URL/api/careers/apply")
+          [[ "$invalid_role_code" == "400" ]] || { echo "::error::Invalid-role test expected HTTP 400, received $invalid_role_code."; cat /tmp/careers-invalid-role.json; exit 1; }
+          jq -e '.ok == false and .error == "validation_failed"' /tmp/careers-invalid-role.json >/dev/null
+          missing_consent_code=$(curl --silent --show-error --max-time 20 -X POST \
+            -F 'role=Marketing' -F 'name=QA Test' -F 'email=qa@example.invalid' -F 'phone=+919999999999' -F 'city=QA' -F 'education=QA' -F 'experience=Fresher' \
+            -o /tmp/careers-missing-consent.json -w "%{http_code}" "$BASE_URL/api/careers/apply")
+          [[ "$missing_consent_code" == "400" ]] || { echo "::error::Missing-consent test expected HTTP 400, received $missing_consent_code."; cat /tmp/careers-missing-consent.json; exit 1; }
+          jq -e '.ok == false and .error == "consent_required"' /tmp/careers-missing-consent.json >/dev/null
+          printf 'safe test file' > /tmp/careers-invalid.txt
+          invalid_file_code=$(curl --silent --show-error --max-time 20 -X POST \
+            -F 'role=Marketing' -F 'name=QA Test' -F 'email=qa@example.invalid' -F 'phone=+919999999999' -F 'city=QA' -F 'education=QA' -F 'experience=Fresher' -F 'consent=on' \
+            -F 'resume=@/tmp/careers-invalid.txt;type=text/plain;filename=careers-invalid.txt' \
+            -o /tmp/careers-invalid-file.json -w "%{http_code}" "$BASE_URL/api/careers/apply")
+          [[ "$invalid_file_code" == "415" ]] || { echo "::error::Invalid-file test expected HTTP 415, received $invalid_file_code."; cat /tmp/careers-invalid-file.json; exit 1; }
+          jq -e '.ok == false and .error == "file_type_not_allowed"' /tmp/careers-invalid-file.json >/dev/null
+          echo "Careers navigation and safe API validation checks passed. No real application was submitted and no email was sent."
+
