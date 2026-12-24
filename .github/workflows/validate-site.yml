@@ -99,7 +99,6 @@ jobs:
           requireMatch(siteCss.includes('grid-template-columns:repeat(20,minmax(0,1fr))!important'), 'The approved 5 / 4 / 4 desktop service-grid layout remains present.');
           requireMatch(siteCss.includes('#services .service-card:nth-child(n+6){grid-column:span 5}'), 'Service-card rows retain the approved 5 / 4 / 4 placement.');
 
-          if (process.exitCode) process.exit(process.exitCode);
 
           const careersPages = ['index.html','about.html','services.html','referral-associate.html','calculators.html','contact.html','careers.html','apply-marketing.html','apply-sales.html'];
           for (const page of careersPages) {
@@ -117,4 +116,18 @@ jobs:
           requireMatch(salesForm.includes('name="role" value="Sales"'), 'Sales application is assigned to Sales.');
           const careerWorker = fs.readFileSync('worker/index.js', 'utf8');
           requireMatch(careerWorker.includes("form.get('consent')!=='on'"), 'Careers API enforces applicant consent on the server.');
+
+          const homepageHeader = fs.readFileSync('index.html', 'utf8');
+          requireMatch(homepageHeader.includes('class="mobile-drawer-careers"') && homepageHeader.includes('href="careers.html"'), 'Homepage mobile drawer has a Careers shortcut.');
+          for (const page of ['about.html','services.html','referral-associate.html','calculators.html','contact.html','careers.html','apply-marketing.html','apply-sales.html']) {
+            const html = fs.readFileSync(page, 'utf8');
+            requireMatch(html.includes('<a href="careers.html">Careers</a>'), page + ' mobile drawer includes Careers.');
+          }
+          for (const page of ['careers.html','apply-marketing.html','apply-sales.html']) {
+            const html = fs.readFileSync(page, 'utf8');
+            requireMatch(html.includes('href="apply-marketing.html"') || page !== 'careers.html', page + ' includes the Marketing application route where applicable.');
+            requireMatch(html.includes('href="apply-sales.html"') || page !== 'careers.html', page + ' includes the Sales application route where applicable.');
+          }
+          requireMatch(marketingForm.includes('name="consent"') && salesForm.includes('name="consent"'), 'Both Careers forms require applicant consent in the browser.');
+          if (process.exitCode) process.exit(process.exitCode);
           NODE
