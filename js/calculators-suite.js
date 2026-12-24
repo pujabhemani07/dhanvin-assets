@@ -109,7 +109,7 @@ defs.forEach((d,i)=>{
   }else{
    input=document.createElement('input');input.type='number';input.min='0';input.step=['frequency','age','retireAge'].includes(f[0])?'1':'any';input.inputMode='decimal';input.value=f[2];
   }
-  input.name=f[0];input.id='calc-'+d.id+'-'+f[0];input.required=true;label.htmlFor=input.id;label.append(input);fields.append(label);
+  input.name=f[0];input.id='calc-'+d.id+'-'+f[0];input.defaultValue=String(f[2]);input.required=true;label.htmlFor=input.id;label.append(input);fields.append(label);
  });
  const actions=document.createElement('div');actions.className='calc-actions';
  const submit=document.createElement('button');submit.type='submit';submit.className='calc-submit';submit.innerHTML='Calculate estimate <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
