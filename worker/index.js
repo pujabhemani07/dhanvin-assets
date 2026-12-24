@@ -482,7 +482,7 @@ async function handleCareerApplication(request,env){
   acknowledgementSent=acknowledgement.ok;
   if(!acknowledgement.ok){const detail=await acknowledgement.text().catch(()=> '');console.error('Careers applicant acknowledgement error',acknowledgement.status,detail.slice(0,500));}
  }catch(e){console.error('Careers applicant acknowledgement unavailable',String(e).slice(0,300));}
- return careersJson({ok:true,message:'Your application has been submitted successfully.',id:result.id||null,acknowledgementSent});
+ return careersJson({ok:true,message:'Your application has been received successfully.',id:result.id||null,acknowledgementSent,acknowledgementMessage:acknowledgementSent?'A confirmation email has also been sent to your email address.':'Your application reached our recruitment inbox, but the confirmation email could not be sent. Please check your email address or contact info@dhanvinassets.com.'});
 }
 
 export default {async fetch(request,env,ctx){
