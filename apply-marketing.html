@@ -40,11 +40,19 @@ html[data-theme=dark] .application-status.success{background:#123b2a;color:#b8f1
 html[data-theme=dark] .application-status.error{background:#48201f;color:#ffc8c4}
 html[data-theme=dark] .application-status.info{background:#302442;color:#e1d5ff}
 @media(max-width:650px){.application-page{padding:40px 0 58px}.application-card{padding:22px 17px;border-radius:17px}.application-form{grid-template-columns:1fr;gap:15px}.application-field.full,.application-consent,.application-submit,.application-status{grid-column:1}.application-submit{align-items:stretch;flex-direction:column}.application-submit button{width:100%;justify-content:center}}
-</style></head><body>
+</style><style id="careers-header-link-style">
+.site-nav>.nav-actions .careers-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 14px;border:1px solid #d8d0e8;border-radius:999px;background:#fff;color:#4b2e83;text-decoration:none;font:700 11px/1 Inter,Arial,sans-serif;white-space:nowrap;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.site-nav>.nav-actions .careers-link:hover{background:#f3effa;border-color:#9c86c5;transform:translateY(-1px)}
+html[data-theme="dark"] .site-nav>.nav-actions .careers-link{background:#251a3c;border-color:#574675;color:#e8dcff}
+html[data-theme="dark"] .site-nav>.nav-actions .careers-link:hover{background:#33244f;border-color:#8067ad}
+@media(min-width:761px) and (max-width:1100px){.site-nav>.nav-actions .careers-link{min-height:38px;padding:0 10px;font-size:10px;gap:5px}}
+@media(max-width:760px){.site-nav>.nav-actions .careers-link{display:none!important}}
+</style>
+</head><body>
 <div class="ticker-wrap" id="marketTicker" aria-label="Market snapshot (delayed)"><span class="ticker-status" id="tickerStatus" hidden></span><div class="ticker-viewport"><div class="marquee-inner-ticker" id="tickerTrack"><span class="ticker-item ticker-msg">Loading market data…</span></div></div></div>
 <nav class="site-nav" aria-label="Main navigation"><a class="brand-logo" href="/" aria-label="Dhanvin Assets Pvt Ltd - Home"><img class="logo-light" src="/assets/logo.png" alt="Dhanvin Assets Pvt Ltd" width="524" height="156"><img class="logo-dark" src="/assets/logo-white.png" alt="" aria-hidden="true" width="524" height="156"></a>
 <div class="navlinks"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="referral-associate.html">Referral Associate</a><a href="calculators.html">Calculators</a><a href="market-insights.html">Market Insights</a><a href="blog.html">Resources</a><a href="contact.html">Contact</a></div>
-<div class="nav-actions"><button class="theme" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><i class="fa-solid fa-moon"></i></button><a class="consult" href="contact.html#booking">Book Consultation</a></div>
+<div class="nav-actions"><button class="theme" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><i class="fa-solid fa-moon"></i></button><a class="careers-link" href="careers.html"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Careers</a><a class="consult" href="contact.html#booking">Book Consultation</a></div>
 <button class="hamb" id="hamb" type="button" aria-label="Open menu" aria-expanded="false" onclick="document.getElementById('drawer').classList.add('open');this.setAttribute('aria-expanded','true')"><i class="fa-solid fa-bars"></i></button></nav>
 <div class="drawer" id="drawer"><button class="close" onclick="this.parentElement.classList.remove('open')">×</button><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="referral-associate.html">Referral Associate</a><a href="calculators.html">Calculators</a><a href="market-insights.html">Market Insights</a><a href="blog.html">Resources</a><a href="contact.html">Contact</a><a href="careers.html">Careers</a></div>
 <main class="application-page"><div class="wrap application-wrap"><a class="application-back" href="careers.html"><i class="fa-solid fa-arrow-left"></i> Back to Careers</a>
