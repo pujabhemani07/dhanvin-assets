@@ -1263,3 +1263,24 @@ html[data-theme="dark"] .drawer a{color:#eae4f8}
 @media(min-width:761px) and (max-width:1100px){.site-nav{width:calc(100% - 32px);padding:8px 14px}.site-nav>.brand-logo{flex-basis:155px;width:155px}.site-nav>.navlinks{gap:10px}.site-nav>.navlinks a{font-size:10.5px}.site-nav>.nav-actions .consult{padding:0 14px;font-size:10px}}
 @media(max-width:760px){.site-nav{position:sticky;top:0;width:calc(100% - 24px);min-height:60px;margin:8px auto 0;padding:7px 12px;border-radius:18px;gap:8px}.site-nav>.brand-logo{flex:0 1 170px;width:min(42vw,170px);max-width:170px}.site-nav>.brand-logo img{height:38px}.site-nav>.navlinks{display:none}.site-nav>.nav-actions{margin-left:auto}.site-nav>.nav-actions .consult{display:none}.site-nav>.nav-actions .theme{width:38px;height:38px;flex-basis:38px}.site-nav>.hamb{display:inline-flex}.drawer{display:none}.drawer.open{display:flex}}
 @media(max-width:360px){.site-nav>.brand-logo{flex-basis:132px;width:132px}.site-nav>.brand-logo img{height:34px}}
+
+
+/* Careers entry: consistent placement beside Book Consultation on all shared headers. */
+.careers-link{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ min-height:42px;padding:0 14px;border:1px solid rgba(75,46,131,.24);border-radius:999px;
+ color:#4b2e83;background:rgba(75,46,131,.055);font-size:12px;font-weight:700;
+ line-height:1;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.careers-link:hover,.careers-link[aria-current="page"]{background:#4b2e83;color:#fff;border-color:#4b2e83}
+html[data-theme="dark"] .careers-link{color:#e4d9ff;border-color:#55436f;background:rgba(126,95,190,.16)}
+html[data-theme="dark"] .careers-link:hover,html[data-theme="dark"] .careers-link[aria-current="page"]{background:#6546a4;color:#fff;border-color:#8b70c6}
+.mobile-careers-shortcut{display:none!important}
+@media(min-width:761px) and (max-width:1120px){
+ .site-nav>.nav-actions .careers-link,.navbar .nav-actions .careers-link{min-height:40px;padding:0 9px;font-size:10px;gap:5px}
+}
+@media(max-width:760px){
+ .mobile-careers-shortcut{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px;flex:0 0 auto;min-height:40px;padding:0 11px;border:1px solid rgba(75,46,131,.22);border-radius:999px;background:#f4f0fb;color:#4b2e83;text-decoration:none;font-size:12px;font-weight:750;white-space:nowrap}
+ html[data-theme="dark"] .mobile-careers-shortcut{background:#2a2040;color:#e4d9ff;border-color:#55436f}
+ .site-nav>.nav-actions .careers-link{display:none!important}
+}
