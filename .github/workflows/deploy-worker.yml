@@ -144,3 +144,22 @@ jobs:
           curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/css/contact-reference.css?v=20261221-03" -o /tmp/contact-reference.css
           grep -q "body.dark main.contact-page .contact-form-card" /tmp/contact-reference.css
           echo "Contact WhatsApp form and dark-mode stylesheet checks passed."
+          echo "Checking About Us founder portraits and responsive frame contract..."
+          curl --location --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/about.html" -o /tmp/about.html
+          grep -Fq 'Vikaas Shah, Founder of Dhanvin Assets' /tmp/about.html
+          grep -Fq 'Dhaval Shah, Founder of Dhanvin Assets' /tmp/about.html
+          grep -Fq 'founder-vikaas-shah.webp' /tmp/about.html
+          grep -Fq 'founder-dhaval-shah.webp' /tmp/about.html
+          grep -Fq 'css/site-pages.css?v=20261224-founder-circles-01' /tmp/about.html
+          for portrait in founder-vikaas-shah.webp founder-dhaval-shah.webp; do
+            portrait_code=$(curl --location --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" -o "/tmp/$portrait" -w "%{http_code}" "$BASE_URL/assets/$portrait")
+            [[ "$portrait_code" == "200" ]] || { echo "::error::Founder portrait $portrait returned HTTP $portrait_code."; exit 1; }
+            file --mime-type "/tmp/$portrait" | grep -q 'image/webp' || { echo "::error::Founder portrait $portrait is not served as WebP."; exit 1; }
+          done
+          curl --location --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/css/site-pages.css?v=20261224-founder-circles-01" -o /tmp/site-pages.css
+          grep -Fq '.founder-grid' /tmp/site-pages.css
+          grep -Fq 'founder-photo-square' /tmp/site-pages.css
+          grep -Fq 'border-radius:50%' /tmp/site-pages.css
+          grep -Fq '@media(max-width:640px)' /tmp/site-pages.css
+          grep -Fq '@media(max-width:390px)' /tmp/site-pages.css
+          echo "About Us founder assets return HTTP 200 and matching circular/responsive frame rules are served."
