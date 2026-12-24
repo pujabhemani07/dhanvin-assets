@@ -83,23 +83,7 @@ jobs:
           jq -e '(.items | type == "array") and (.marketOpen | type == "boolean") and (.marketLabel | type == "string") and (.source | type == "string")' /tmp/ticker.json >/dev/null
           jq '{marketLabel, calendarVerified, dataFresh, dataStatus, source, itemCount:(.items|length)}' /tmp/ticker.json
 
-          echo "Checking IndianAPI Market Insights endpoints..."
-          for section in trending active highlow funds; do
-            echo "Checking section: $section"
-            market_code=$(curl --silent --show-error --retry 3 --retry-delay 5 --retry-all-errors --max-time 25 \
-              -o "/tmp/market-$section.json" -w "%{http_code}" "$BASE_URL/api/market?section=$section")
-            if [[ "$market_code" != "200" ]]; then
-              if [[ "$section" == "trending" ]] && jq -e '.error == "not_configured"' "/tmp/market-$section.json" >/dev/null 2>&1; then
-                echo "::warning::Market Insights is intentionally on hold: INDIANAPI_KEY is not configured in the production Worker. Contact page and Worker deployment can continue; Market Insights API checks are skipped until the key is configured."
-                echo "Market Insights API checks skipped because the production secret is not configured; continuing with website asset checks."
-                break
-              fi
-              echo "::error::Market Insights section '$section' returned HTTP $market_code. Check INDIANAPI_KEY, IndianAPI plan access, endpoint availability, and API credits."
-              cat "/tmp/market-$section.json"
-              exit 1
-            fi
-            jq -e --arg section "$section" '(.section == $section) and (.data | type == "object")' "/tmp/market-$section.json" >/dev/null
-          done
+          echo "Market Insights endpoint checks are on hold by request; no Market Insights API calls are made in this deployment smoke test."
           echo "Checking homepage and calculator route availability..."
           curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/" -o /tmp/home.html
           grep -Fq "Explore all 11 calculators" /tmp/home.html || { echo "::error::Production homepage does not advertise the approved 11-tool calculator release."; exit 1; }
@@ -186,6 +170,7 @@ jobs:
           careers_api_code=$(curl --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -o /tmp/careers-api.json -w "%{http_code}" "$BASE_URL/api/careers/apply")
           [[ "$careers_api_code" == "200" ]] || { echo "::error::Careers API health endpoint returned HTTP $careers_api_code."; cat /tmp/careers-api.json; exit 1; }
           jq -e '(.ok == true) and (.configured | type == "boolean") and (.maxFileSizeMB == 5) and (.acceptedFiles == ["PDF","DOC","DOCX"])' /tmp/careers-api.json >/dev/null
+          jq -e '.configured == true' /tmp/careers-api.json >/dev/null || { echo "::error::Careers email delivery is not configured. Set RESEND_API_KEY and RESEND_FROM as Cloudflare Worker secrets/variables before enabling applications."; exit 1; }
           invalid_role_code=$(curl --silent --show-error --max-time 20 -X POST -F 'role=invalid' -o /tmp/careers-invalid-role.json -w "%{http_code}" "$BASE_URL/api/careers/apply")
           [[ "$invalid_role_code" == "400" ]] || { echo "::error::Invalid-role test expected HTTP 400, received $invalid_role_code."; cat /tmp/careers-invalid-role.json; exit 1; }
           jq -e '.ok == false and .error == "validation_failed"' /tmp/careers-invalid-role.json >/dev/null
@@ -201,5 +186,17 @@ jobs:
             -o /tmp/careers-invalid-file.json -w "%{http_code}" "$BASE_URL/api/careers/apply")
           [[ "$invalid_file_code" == "415" ]] || { echo "::error::Invalid-file test expected HTTP 415, received $invalid_file_code."; cat /tmp/careers-invalid-file.json; exit 1; }
           jq -e '.ok == false and .error == "file_type_not_allowed"' /tmp/careers-invalid-file.json >/dev/null
+          missing_resume_code=$(curl --silent --show-error --max-time 20 -X POST \
+            -F 'role=Marketing' -F 'name=QA Test' -F 'email=qa@example.invalid' -F 'phone=+919999999999' -F 'city=QA' -F 'education=QA' -F 'experience=Fresher' -F 'consent=on' \
+            -o /tmp/careers-missing-resume.json -w "%{http_code}" "$BASE_URL/api/careers/apply")
+          [[ "$missing_resume_code" == "400" ]] || { echo "::error::Missing-resume test expected HTTP 400, received $missing_resume_code."; cat /tmp/careers-missing-resume.json; exit 1; }
+          jq -e '.ok == false and .error == "resume_required"' /tmp/careers-missing-resume.json >/dev/null
+          truncate -s 5242881 /tmp/careers-oversize.pdf
+          oversize_code=$(curl --silent --show-error --max-time 20 -X POST \
+            -F 'role=Marketing' -F 'name=QA Test' -F 'email=qa@example.invalid' -F 'phone=+919999999999' -F 'city=QA' -F 'education=QA' -F 'experience=Fresher' -F 'consent=on' \
+            -F 'resume=@/tmp/careers-oversize.pdf;type=application/pdf;filename=careers-oversize.pdf' \
+            -o /tmp/careers-oversize.json -w "%{http_code}" "$BASE_URL/api/careers/apply")
+          [[ "$oversize_code" == "413" ]] || { echo "::error::Oversize-resume test expected HTTP 413, received $oversize_code."; cat /tmp/careers-oversize.json; exit 1; }
+          jq -e '.ok == false and .error == "file_too_large"' /tmp/careers-oversize.json >/dev/null
           echo "Careers navigation and safe API validation checks passed. No real application was submitted and no email was sent."
 
