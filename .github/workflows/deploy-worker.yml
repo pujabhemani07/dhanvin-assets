@@ -111,7 +111,7 @@ jobs:
           const fs = require('node:fs');
           const html = fs.readFileSync('/tmp/home.html', 'utf8');
           const expected = ['swp', 'sip', 'fd', 'rd', 'compound-interest', 'ppf', 'retirement', 'lumpsum', 'cagr', 'mutual-fund', 'elss'];
-          const actual = [...html.matchAll(/href=["']calculators\\.html#([^"']+)["']/g)].map(match => match[1]);
+          const actual = [...html.matchAll(/href=["']calculators\.html#([^"']+)["']/g)].map(match => match[1]);
           if (JSON.stringify(actual) !== JSON.stringify(expected)) {
             console.error('Production homepage calculator shortcuts do not match the approved 11 IDs:', actual);
             process.exit(1);
