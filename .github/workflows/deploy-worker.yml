@@ -107,16 +107,23 @@ jobs:
           else
             echo "::warning::Homepage content is reachable but its calculator summary differs from the current 11-tool source. This is tracked as a separate content/cache consistency issue and will not block Contact verification."
           fi
-          if curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/calculators.html" -o /tmp/calculators.html && grep -q "calc-search" /tmp/calculators.html; then
-            echo "Calculator page and search control are reachable."
-          else
-            echo "::warning::Calculator page is reachable only in a legacy or incomplete variant; calculator-page content audit remains separate."
+          echo "Checking production calculator release matches the approved 11-tool source..."
+          curl --location --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/calculators.html" -o /tmp/calculators.html
+          grep -Fq '11 PRACTICAL TOOLS' /tmp/calculators.html || { echo "::error::Production calculator page does not identify the approved 11-tool release."; exit 1; }
+          grep -Fq 'id="calc-search"' /tmp/calculators.html || { echo "::error::Production calculator search control is missing."; exit 1; }
+          grep -Fq 'js/calculators-suite.js' /tmp/calculators.html || { echo "::error::Production calculator page is not loading the approved calculator suite."; exit 1; }
+          if grep -Eiq '20 PRACTICAL TOOLS|20 practical calculators|EPF Calculator|Future Value Calculator|Gratuity Calculator|Sukanya Samriddhi Yojana Calculator|NPS Calculator|Option Value Calculator|EMI Calculator|FIRE Calculator' /tmp/calculators.html; then
+            echo "::error::Production calculator HTML contains superseded 20-tool content or removed calculator options."
+            exit 1
           fi
-          if curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/js/calculators-suite.js" -o /tmp/calculators-suite.js && grep -q "requestedCategory" /tmp/calculators-suite.js; then
-            echo "Calculator category-routing script is current."
-          else
-            echo "::warning::Calculator category-routing script is not confirmed on the public domain; tracked separately from Contact dark-mode deployment."
-          fi
+          curl --location --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/js/calculators-suite.js" -o /tmp/calculators-suite.js
+          calculator_count=$(grep -oE "\\{id:'[^']+',title:'" /tmp/calculators-suite.js | wc -l | tr -d ' ')
+          [[ "$calculator_count" == "11" ]] || { echo "::error::Production calculator suite contains $calculator_count tools; expected exactly 11."; exit 1; }
+          for calculator_id in swp sip fd rd compound-interest ppf retirement lumpsum cagr mutual-fund elss; do
+            grep -Fq "{id:'$calculator_id'," /tmp/calculators-suite.js || { echo "::error::Production calculator suite is missing $calculator_id."; exit 1; }
+          done
+          grep -Fq "requestedCategory" /tmp/calculators-suite.js || { echo "::error::Production calculator category routing is missing."; exit 1; }
+          echo "Production calculator HTML, exact 11-tool bundle, and category routing passed."
           echo "Checking current Contact page and dark-mode styles..."
           curl --location --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/contact.html" -o /tmp/contact.html
           grep -q "contact-enquiry-form" /tmp/contact.html
