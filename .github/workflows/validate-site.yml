@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           find js -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
-          node --check worker/index.js
+          node --input-type=module --check < worker/index.js
 
       - name: Validate GitHub Actions workflow YAML
         shell: bash
@@ -118,6 +118,13 @@ jobs:
           const careerWorker = fs.readFileSync('worker/index.js', 'utf8');
           requireMatch(careerWorker.includes("form.get('consent')!=='on'"), 'Careers API enforces applicant consent on the server.');
 
+          const brandCss = fs.readFileSync('css/brand.css', 'utf8');
+          requireMatch(brandCss.includes('.site-nav>.nav-actions .careers-link{'), 'Careers shortcut styling is centralized in brand.css.');
+          for (const page of careersPages) {
+            const html = fs.readFileSync(page, 'utf8');
+            requireMatch(html.includes('20261224-careers-header-01'), page + ' uses the current shared Careers stylesheet cache key.');
+            requireMatch(!html.includes('careers-header-link-style'), page + ' does not duplicate Careers header styles inline.');
+          }
           const homepageHeader = fs.readFileSync('index.html', 'utf8');
           requireMatch(homepageHeader.includes('class="mobile-drawer-careers"') && homepageHeader.includes('href="careers.html"'), 'Homepage mobile drawer has a Careers shortcut.');
           for (const page of ['about.html','services.html','referral-associate.html','calculators.html','contact.html','careers.html','apply-marketing.html','apply-sales.html']) {
