@@ -117,7 +117,7 @@ jobs:
             exit 1
           fi
           curl --location --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors --max-time 20 -H "Cache-Control: no-cache" "$BASE_URL/js/calculators-suite.js" -o /tmp/calculators-suite.js
-          calculator_count=$(grep -oE "\\{id:'[^']+',title:'" /tmp/calculators-suite.js | wc -l | tr -d ' ')
+          calculator_count=$(grep -oF "{id:'" /tmp/calculators-suite.js | wc -l | tr -d ' ')
           [[ "$calculator_count" == "11" ]] || { echo "::error::Production calculator suite contains $calculator_count tools; expected exactly 11."; exit 1; }
           for calculator_id in swp sip fd rd compound-interest ppf retirement lumpsum cagr mutual-fund elss; do
             grep -Fq "{id:'$calculator_id'," /tmp/calculators-suite.js || { echo "::error::Production calculator suite is missing $calculator_id."; exit 1; }
