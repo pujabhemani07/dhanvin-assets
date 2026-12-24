@@ -41,6 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           find js -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+          node --check worker/index.js
 
       - name: Validate GitHub Actions workflow YAML
         shell: bash
@@ -129,5 +130,41 @@ jobs:
             requireMatch(html.includes('href="apply-sales.html"') || page !== 'careers.html', page + ' includes the Sales application route where applicable.');
           }
           requireMatch(marketingForm.includes('name="consent"') && salesForm.includes('name="consent"'), 'Both Careers forms require applicant consent in the browser.');
+
+          const calculatorSource = fs.readFileSync('js/calculators-suite.js', 'utf8');
+          const calcStart = calculatorSource.indexOf('const money=');
+          const calcEnd = calculatorSource.indexOf("const host=document.getElementById('calculator-suite-root')", calcStart);
+          requireMatch(calcStart >= 0 && calcEnd > calcStart, 'Calculator calculation core can be isolated for regression tests.');
+          if (calcStart >= 0 && calcEnd > calcStart) {
+            const vm = require('node:vm');
+            const assert = require('node:assert/strict');
+            const context = {};
+            vm.runInNewContext(calculatorSource.slice(calcStart, calcEnd) + ';globalThis.api={calc,validate};', context);
+            const core = context.api;
+            const samples = [
+              ['swp',{corpus:100000,withdrawal:10000,rate:0,years:2},'₹0'],
+              ['sip',{monthly:5000,rate:12,years:1},'₹63,413'],
+              ['fd',{principal:100000,rate:7,years:1,frequency:4},'₹1,07,186'],
+              ['rd',{monthly:5000,rate:6.5,years:1},'₹61,820'],
+              ['compound-interest',{principal:100000,rate:8,years:10,frequency:4},'₹2,20,804'],
+              ['ppf',{annual:150000,rate:7.1,years:15,balance:0},'₹40,68,209'],
+              ['retirement',{age:30,retireAge:60,expense:50000,inflation:6,rate:10},'₹8,61,52,368'],
+              ['lumpsum',{principal:100000,rate:12,years:10},'₹3,10,585'],
+              ['cagr',{initial:100000,final:200000,years:5},'14.87%'],
+              ['mutual-fund',{mode:1,amount:5000,rate:12,years:1},'₹63,413'],
+              ['elss',{monthly:5000,rate:12,years:3},'₹2,15,384']
+            ];
+            for (const [id, values, expected] of samples) {
+              const result = core.calc(id, values);
+              assert.equal(result.value, expected, id + ' sample calculation');
+              assert.ok(result.note && result.note.length > 20, id + ' displays its assumptions/caveat');
+            }
+            assert.ok(core.validate({id:'sip',fields:[['years','Period']]},{years:0}));
+            assert.ok(core.validate({id:'fd',fields:[['frequency','Frequency']]},{frequency:0}));
+            assert.ok(core.validate({id:'cagr',fields:[['initial','Starting'],['final','Ending']]},{initial:0,final:100}));
+            assert.ok(core.validate({id:'retirement',fields:[['age','Age'],['retireAge','Retirement age']]},{age:40,retireAge:35}));
+            assert.ok(core.validate({id:'mutual-fund',fields:[['mode','Mode']]},{mode:3}));
+            console.log('PASS: all 11 calculator formulas and five invalid-input cases.');
+          }
           if (process.exitCode) process.exit(process.exitCode);
           NODE
