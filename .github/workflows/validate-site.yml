@@ -82,6 +82,14 @@ jobs:
           for (const id of toolIds) {
             requireMatch(homepage.includes('calculators.html#' + id), 'Homepage navigation points to calculator #' + id + '.');
           }
+          const homepageCalculatorIds = [...homepage.matchAll(/href=["']calculators\\.html#([^"']+)["']/g)].map(match => match[1]);
+          requireMatch(JSON.stringify(homepageCalculatorIds) === JSON.stringify(expectedToolIds), 'Homepage calculator shortcuts contain exactly the approved 11 links, with no retired IDs.');
+
+          const retiredTools = ['EPF Calculator', 'Future Value Calculator', 'Gratuity Calculator', 'Sukanya Samriddhi Yojana Calculator', 'Inflation Calculator', 'NPS Calculator', 'Option Value Calculator', 'EMI Calculator', 'FIRE Calculator'];
+          for (const retired of retiredTools) {
+            requireMatch(!homepage.toLowerCase().includes(retired.toLowerCase()), 'Homepage does not advertise removed tool: ' + retired + '.');
+            requireMatch(!calculatorPage.toLowerCase().includes(retired.toLowerCase()), 'Calculator page does not advertise removed tool: ' + retired + '.');
+          }
 
           const labelledHomepageCursor = /data-cursor=["'](?:view|explore)["']/i.test(homepage);
           requireMatch(!labelledHomepageCursor, 'The homepage does not opt into labelled View/Explore cursors.');
