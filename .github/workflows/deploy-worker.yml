@@ -38,7 +38,7 @@ jobs:
           echo "Checking every shared JavaScript file for syntax errors..."
           find js -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
           echo "Checking the homepage does not opt into labelled View/Explore cursor states..."
-          if grep -Eiq 'data-cursor=["\\x27](view|explore)["\\x27]' index.html; then
+          if grep -Fq 'data-cursor="View"' index.html || grep -Fq 'data-cursor="Explore"' index.html || grep -Fq "data-cursor='View'" index.html || grep -Fq "data-cursor='Explore'" index.html; then
             echo "::error::The homepage must use the compact orbit cursor without View/Explore labels."
             exit 1
           fi
